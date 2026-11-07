@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//**)",
+      "Edit(//**)",
+      "Write(//**)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git fetch:*)",
+      "Bash(git ls-remote:*)",
+      "Bash(node scripts/construir.mjs)",
+      "Bash(node --check:*)",
+      "Bash(python -m http.server:*)",
+      "WebSearch",
+      "WebFetch(domain:developers.cloudflare.com)",
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:mrciro2002-droid.github.io)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(git reset:*)",
+      "Bash(git revert:*)",
+      "Bash(rm:*)"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "clic-web-pruebas",
+  "private": true,
+  "description": "Verificación del sitio en jsdom. Solo para desarrollo: el sitio no necesita esto para funcionar ni para publicarse.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}
