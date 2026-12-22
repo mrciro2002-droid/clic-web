@@ -87,3 +87,31 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h,80px) + 20px)
 body,button,input,textarea,select,.nav,.eyebrow,.clic-section-badge{font-family:var(--font-body)!important}
 h1,h2,h3,.hero__title,.section__title,.cta-band__title{font-family:var(--font-display)!important}
 @media(prefers-reduced-motion:reduce){.clic-section-badge:before,.hero__badge .dot{animation:none!important}}
+
+/* Todas las etiquetas de sección, incluidas las que aún usan .eyebrow,
+   adoptan exactamente la insignia de Directiva CLiC. */
+main .section__head > .eyebrow,
+main .section__head > .clic-section-badge,
+main .clic-section-badge{
+ display:inline-flex!important;align-items:center!important;gap:.55rem!important;
+ width:max-content!important;max-width:100%!important;
+ padding:.4rem .95rem!important;margin:0 0 1.15rem!important;
+ background:#fff!important;border:1px solid #c6e1e8!important;
+ border-radius:999px!important;color:#246a80!important;
+ font-family:var(--font-body)!important;font-size:.88rem!important;
+ font-weight:600!important;letter-spacing:.01em!important;
+ line-height:1.4!important;text-transform:none!important;
+ box-shadow:0 2px 8px #102b3610!important;
+}
+main .section__head > .eyebrow::before,
+main .section__head > .clic-section-badge::before,
+main .clic-section-badge::before{
+ content:""!important;display:block!important;position:static!important;
+ flex:none!important;width:8px!important;height:8px!important;
+ border:0!important;border-radius:50%!important;
+ background:#2596be!important;box-shadow:0 0 0 4px #dff1f6!important;
+ animation:clic-dot-breathe 3.5s ease-in-out infinite!important;
+}
+main .section__head > .eyebrow::after,
+main .section__head > .clic-section-badge::after{display:none!important;content:none!important}
+@media(prefers-reduced-motion:reduce){main .section__head > .eyebrow::before,main .clic-section-badge::before{animation:none!important}}
