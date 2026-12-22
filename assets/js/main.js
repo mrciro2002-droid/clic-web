@@ -36,6 +36,12 @@
   var toggle = document.getElementById("nav-toggle");
   var nav = document.getElementById("primary-nav");
   var menuOpen = false;
+  // Solo Inicio tiene enlaces dentro de la página. Las páginas independientes
+  // conservan su aria-current y enlazan al recorrido completo de Inicio.
+  var sections = nav ? Array.from(nav.querySelectorAll('a[href^="#"]'), function (link) {
+    return { link: link, section: document.getElementById(link.hash.slice(1)) };
+  }).filter(function (item) { return item.section; }) : [];
+  var activeLink = null;
 
   if (toggle && nav) {
     var setOpen = function (open) {
@@ -51,7 +57,7 @@
 
     // Cerrar al elegir un enlace
     nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setOpen(false);
+      if (event.target.closest("a, .clic-search-trigger")) setOpen(false);
     });
 
     // Cerrar con Escape
@@ -108,6 +114,8 @@
 
   function updateOnScroll() {
     var y = window.scrollY || window.pageYOffset || 0;
+
+    syncSection(y);
 
     if (header) {
       header.classList.toggle("is-stuck", y > 8);
@@ -292,45 +300,34 @@
   /* =======================================================================
      5. Sección activa en la navegación
      ======================================================================= */
-  var spy = [];
-
-  if (nav) {
-    Array.prototype.forEach.call(nav.querySelectorAll('a[href^="#"]'), function (link) {
-      if (link.classList.contains("btn")) return;
-      var id = link.getAttribute("href");
-      if (!id || id.length < 2) return;
-      var section = document.querySelector(id);
-      if (section) spy.push({ link: link, section: section });
+  function syncSection(y) {
+    if (!sections.length) return;
+    // No depender del clic ni de la altura de las tarjetas desplegables.
+    var line = Math.max(lastHeaderHeight + 24, Math.min(window.innerHeight * 0.35, 250));
+    var current = sections[0];
+    for (var item of sections) {
+      if (item.section.getBoundingClientRect().top > line) break;
+      current = item;
+    }
+    if (y > 0 && y + window.innerHeight >= root.scrollHeight - 2) {
+      current = sections[sections.length - 1];
+    }
+    if (activeLink === current.link) return;
+    activeLink = current.link;
+    sections.forEach(function (item) {
+      var active = item.link === activeLink;
+      item.link.classList.toggle("clic-active", active);
+      if (active) item.link.setAttribute("aria-current", "location");
+      else item.link.removeAttribute("aria-current");
     });
   }
 
-  if (spy.length && "IntersectionObserver" in window) {
-    var onScreen = [];
-
-    var spyObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          var i = onScreen.indexOf(entry.target);
-          if (entry.isIntersecting && i === -1) onScreen.push(entry.target);
-          if (!entry.isIntersecting && i !== -1) onScreen.splice(i, 1);
-        });
-
-        // Gana la primera sección visible en orden de documento.
-        var current = null;
-        spy.forEach(function (item) {
-          if (!current && onScreen.indexOf(item.section) !== -1) current = item;
-        });
-
-        spy.forEach(function (item) {
-          item.link.classList.toggle("is-current", item === current);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
-
-    spy.forEach(function (item) {
-      spyObserver.observe(item.section);
-    });
+  // El contenido cambia de altura al abrir acordeones o al cargar las fuentes.
+  if (sections.length && "ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      measure();
+      onScroll();
+    }).observe(document.querySelector("main"));
   }
 
   /* =======================================================================

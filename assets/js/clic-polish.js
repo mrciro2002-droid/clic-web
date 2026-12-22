@@ -5,53 +5,59 @@ document.addEventListener('DOMContentLoaded',()=>{
   detail.addEventListener('toggle',()=>{if(detail.open)group.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false})});
  }));
 
- // Enlace activo, incluso cuando la página se abre con un fragmento.
- const nav=document.querySelector('#primary-nav');
- if(nav){
-  const page=location.pathname.split('/').pop()||'index.html';
-  nav.querySelectorAll('a[href]').forEach(a=>{
-   const href=a.getAttribute('href');
-   const target=href.split('#')[0]||'index.html';
-   const isCurrent=target===page;
-   if(isCurrent){a.setAttribute('aria-current','page');a.classList.add('clic-active')}
-   else{a.removeAttribute('aria-current');a.classList.remove('clic-active')}
+ // El buscador usa los mismos destinos y el mismo orden que el menú.
+ const trigger=document.getElementById('clic-search-open');
+ const overlay=document.getElementById('clic-site-search');
+ if(trigger && overlay){
+  const input=document.getElementById('clic-global-input');
+  const results=document.getElementById('clic-global-results');
+  const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const synonyms={
+   equipo:'directiva', agenda:'calendario de actividades',
+   informes:'biblioteca de publicaciones', unete:'postulaciones inscripciones contacto'
+  };
+  const entries=[];
+  document.querySelectorAll('#primary-nav a[href]').forEach(link=>{
+   const id=link.hash.slice(1);
+   entries.push({label:link.textContent.trim(),href:link.getAttribute('href'),keywords:synonyms[id]||''});
+   if(id==='proposito')entries.push({label:'Qué hacemos',href:link.getAttribute('href').replace('#proposito','#hacemos'),keywords:'iniciativas'});
   });
- }
- // Mantener sincronizado el menú con la sección que se está leyendo.
- // En páginas independientes se conserva su botón activo; en Inicio, el
- // indicador sigue el desplazamiento por las secciones disponibles.
- if(nav){
-  const currentFile=location.pathname.split('/').pop()||'index.html';
-  const sectionLinks={
-   proposito:'quienes-somos.html',pilares:'pilares.html',
-   hacemos:'index.html',novedades:'novedades.html',
-   agenda:'agenda.html',unete:'participa.html'
-  };
-  const sections=[...document.querySelectorAll('main section[id]')].filter(el=>sectionLinks[el.id]&&getComputedStyle(el).display!=='none');
-  let lastActive='';
-  const setActive=href=>{
-   if(href===lastActive)return;
-   lastActive=href;
-   nav.querySelectorAll('a[href]').forEach(a=>{
-    const match=a.getAttribute('href').split('#')[0]===href;
-    a.classList.toggle('clic-active',match);
-    if(match)a.setAttribute('aria-current','page');
-    else a.removeAttribute('aria-current');
-   });
-  };
-  if(currentFile==='index.html'&&sections.length){
-   let scheduled=false;
-   const syncActive=()=>{
-    scheduled=false;
-    const line=window.scrollY+Math.min(innerHeight*.35,250);
-    let selected='index.html';
-    for(const section of sections){if(section.offsetTop<=line)selected=sectionLinks[section.id]}
-    setActive(selected);
-   };
-   addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(syncActive)}},{passive:true});
-   addEventListener('resize',syncActive,{passive:true});
-   syncActive();
-  }else setActive(currentFile);
+  function setSearch(open){
+   overlay.hidden=!open;
+   trigger.setAttribute('aria-expanded',String(open));
+   if(open)input.focus();
+  }
+  function dismiss(){
+   setSearch(false);
+   const toggle=document.getElementById('nav-toggle');
+   (trigger.getClientRects().length ? trigger : toggle).focus({preventScroll:true});
+  }
+  trigger.addEventListener('click',()=>setSearch(overlay.hidden));
+  document.getElementById('clic-search-close').addEventListener('click',dismiss);
+  document.addEventListener('keydown',event=>{
+   if(event.key==='Escape' && !overlay.hidden)dismiss();
+  });
+  input.addEventListener('input',()=>{
+   results.replaceChildren();
+   const q=normalize(input.value);
+   if(!q)return;
+   for(const {label,href,keywords} of entries){
+    if(!normalize(label+' '+keywords).includes(q))continue;
+    const a=document.createElement('a');
+    a.href=href;
+    a.textContent=label;
+    results.append(a);
+   }
+   if(!results.children.length)results.textContent='No se encontraron resultados.';
+  });
+  results.addEventListener('click',event=>{
+   if(event.target.closest('a'))setSearch(false);
+  });
+  document.querySelector('#primary-nav').addEventListener('click',event=>{
+   if(event.target.closest('a'))setSearch(false);
+  });
+  window.addEventListener('hashchange',()=>setSearch(location.hash==='#buscar'));
+  if(location.hash==='#buscar')setSearch(true);
  }
  // Revelado gradual de toda la interfaz (no solo la portada).
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');

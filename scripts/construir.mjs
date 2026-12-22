@@ -327,7 +327,7 @@ const bloques = {
 };
 
 const paginas = {
-  "index.html": ["novedades", "contacto-lista", "redes", "datos-organizacion"],
+  "index.html": ["equipo", "novedades", "contacto-lista", "redes", "datos-organizacion"],
   "equipo.html": ["equipo", "contacto-lista", "redes"],
 };
 

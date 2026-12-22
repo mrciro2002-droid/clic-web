@@ -37,8 +37,6 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 <style>
 /* Navegación institucional: un solo sistema tipográfico y de espaciado */
-html{scroll-padding-top:95px}
-.clic-about{scroll-margin-top:95px}
 .clic-about__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);max-width:1050px;line-height:1.8}
 @media(max-width:650px){.clic-about__body{grid-template-columns:1fr}}
 .site-header .site-header__inner{max-width:1440px;width:100%;padding-inline:clamp(1rem,3vw,2.75rem);gap:clamp(.8rem,2vw,2rem)}
@@ -80,7 +78,7 @@ html{scroll-padding-top:95px}
   .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel{font-size:.72rem!important;padding-inline:.3rem}
 }
 </style>
-  <link rel="stylesheet" href="assets/css/clic-polish.css" />
+  <link rel="stylesheet" href="assets/css/clic-polish.css?v=a207ed8b71" />
 </head>
 
 <body>
@@ -100,17 +98,17 @@ html{scroll-padding-top:95px}
       </button>
 
       <nav class="nav" id="primary-nav" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="quienes-somos.html">Quiénes somos</a>
-        <a href="pilares.html">Pilares</a>
-        <a href="equipo.html" aria-current="page">Equipo</a>
-        <a href="novedades.html">Novedades</a>
-        <a href="agenda.html">Agenda</a>
-        <a href="archivo.html">Archivo de actividades</a>
-        <a href="informes.html">Informes</a>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#proposito">Quiénes somos</a>
+        <a href="index.html#pilares">Pilares</a>
+        <a href="index.html#equipo" aria-current="page">Equipo</a>
+        <a href="index.html#novedades">Novedades</a>
+        <a href="index.html#agenda">Agenda</a>
+        <a href="index.html#archivo">Archivo de actividades</a>
+        <a href="index.html#informes">Informes</a>
         <a class="clic-search-trigger" href="index.html#buscar" aria-label="Buscar en CLiC"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></a>
-        <a class="btn btn--accent" href="participa.html">Participa</a>
-      </nav>    <a class="btn btn--accent header__cta" href="participa.html">Participa</a>
+        <a class="btn btn--accent" href="index.html#unete">Participa</a>
+      </nav>
     </div>
 
     <div class="scroll-progress" aria-hidden="true">
@@ -136,7 +134,7 @@ html{scroll-padding-top:95px}
     </section>
 
     <!-- ===================== EQUIPO ===================== -->
-    <section class="section">
+    <section class="section" id="equipo">
       <div class="wrap">
         <div class="section__head reveal reveal--soft">
           <p class="clic-section-badge">Directiva CLiC</p>
@@ -281,11 +279,15 @@ html{scroll-padding-top:95px}
         <div>
           <h2 class="footer__title">Navegación</h2>
           <ul class="footer__list">
-            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#inicio">Inicio</a></li>
             <li><a href="index.html#proposito">Quiénes somos</a></li>
             <li><a href="index.html#pilares">Pilares</a></li>
+            <li><a href="index.html#equipo">Equipo</a></li>
             <li><a href="index.html#novedades">Novedades</a></li>
-            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="index.html#agenda">Agenda</a></li>
+            <li><a href="index.html#archivo">Archivo de actividades</a></li>
+            <li><a href="index.html#informes">Informes</a></li>
+            <li><a href="index.html#unete">Participa</a></li>
           </ul>
         </div>
 
@@ -309,7 +311,7 @@ html{scroll-padding-top:95px}
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/clic-polish.js" defer></script>
+  <script src="assets/js/main.js?v=80015767ae" defer></script>
+  <script src="assets/js/clic-polish.js?v=4f4812b87b" defer></script>
 </body>
 </html>

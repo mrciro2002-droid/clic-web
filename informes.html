@@ -58,7 +58,7 @@
   }
   </script>
   <!-- clic:fin datos-organizacion -->
-<style>main>.hero{display:none!important}main #proposito,main #pilares,main #hacemos,main #novedades,main #agenda,main #unete{display:none!important}main{min-height:65vh}main>.section:first-of-type{padding-top:clamp(3rem,7vw,6rem)}.site-header .nav>a[aria-current="page"]{color:var(--accent-dark)!important;font-weight:700!important}@media(max-width:860px){.site-header .nav>a[aria-current="page"]{background:var(--blue-50)!important}}</style>  <link rel="stylesheet" href="assets/css/clic-polish.css" />
+<style>main>.hero{display:none!important}main #proposito,main #pilares,main #hacemos,main #novedades,main #agenda,main #unete{display:none!important}main{min-height:65vh}main>.section:first-of-type{padding-top:clamp(3rem,7vw,6rem)}.site-header .nav>a[aria-current="page"]{color:var(--accent-dark)!important;font-weight:700!important}@media(max-width:860px){.site-header .nav>a[aria-current="page"]{background:var(--blue-50)!important}}</style>  <link rel="stylesheet" href="assets/css/clic-polish.css?v=a207ed8b71" />
 </head>
 
 <body>
@@ -78,17 +78,17 @@
       </button>
 
       <nav class="nav" id="primary-nav" aria-label="Navegación principal">
-        <a href="index.html">Inicio</a>
-        <a href="quienes-somos.html">Quiénes somos</a>
-        <a href="pilares.html">Pilares</a>
-        <a href="equipo.html">Equipo</a>
-        <a href="novedades.html">Novedades</a>
-        <a href="agenda.html">Agenda</a>
-        <a href="archivo.html">Archivo de actividades</a>
-        <a href="informes.html" aria-current="page">Informes</a>
+        <a href="index.html#inicio">Inicio</a>
+        <a href="index.html#proposito">Quiénes somos</a>
+        <a href="index.html#pilares">Pilares</a>
+        <a href="index.html#equipo">Equipo</a>
+        <a href="index.html#novedades">Novedades</a>
+        <a href="index.html#agenda">Agenda</a>
+        <a href="index.html#archivo">Archivo de actividades</a>
+        <a href="index.html#informes" aria-current="page">Informes</a>
         <button type="button" class="clic-search-trigger" aria-label="Buscar en la página" aria-controls="clic-site-search" aria-expanded="false" id="clic-search-open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
-        <a class="btn btn--accent" href="participa.html">Participa</a>
-      </nav>    <a class="btn btn--accent header__cta" href="participa.html">Participa</a>
+        <a class="btn btn--accent" href="index.html#unete">Participa</a>
+      </nav>
     </div>
 
     <div class="scroll-progress" aria-hidden="true">
@@ -119,14 +119,18 @@
 
       </div>
     </section>
-<section class="section" id="informes"><div class="wrap">
-        <p class="clic-section-badge">Informes CLiC</p><div class="section__head"><h1 class="section__title">Informes</h1></div>
-      <p>Biblioteca de publicaciones de CLiC.</p>
-      <div class="clic-archive-grid">
-        <article><h3>Primer informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
-        <article><h3>Segundo informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
+    <section class="section" id="informes" aria-labelledby="informes-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="clic-section-badge">Informes CLiC</p>
+          <h1 class="section__title" id="informes-title">Biblioteca de publicaciones de CLiC</h1>
+        </div>
+        <div class="clic-archive-grid">
+          <article><h3>Primer informe CLiC</h3><a aria-label="Abrir primer informe CLiC" href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
+          <article><h3>Segundo informe CLiC</h3><a aria-label="Abrir segundo informe CLiC" href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
+        </div>
       </div>
-    </div></section>
+    </section>
 
     <!-- ===================== QUIÉNES SOMOS ===================== -->
     <section class="section clic-about" id="proposito" aria-labelledby="clic-about-title">
@@ -215,7 +219,7 @@
       </div>
     </section>
 
-    <!-- Agenda semanal y ventanas de archivo accesibles desde la navegación -->
+    <!-- Agenda semanal -->
     <section class="section clic-agenda" id="agenda">
       <div class="wrap">
         <div class="section__head"><p class="eyebrow">Agenda</p><h2 class="section__title">Calendario de actividades</h2><p class="lede">Consulta la semana y revisa las actividades de CLiC. Las fechas pasadas se conservan como registro.</p></div>
@@ -231,29 +235,6 @@
         <div id="clic-global-results" role="status" aria-live="polite"></div>
       </div>
     </div>
-    <div class="clic-modal-backdrop" id="clic-modal" hidden>
-      <section class="clic-modal" role="dialog" aria-modal="true" aria-labelledby="clic-modal-title">
-        <div class="clic-modal-top"><h2 id="clic-modal-title"></h2><button type="button" id="clic-modal-close" aria-label="Cerrar ventana">✕</button></div>
-        <div id="clic-modal-content"></div>
-      </section>
-    </div>
-    <template id="clic-archivo-content">
-      <p>Registro de nuestras actividades, con acceso a fotografías y publicaciones originales.</p>
-      <div class="clic-archive-grid">
-        <article><h3>Market Stress Test</h3><p>4 de junio de 2026 · Simulación corporativa interdisciplinaria.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver publicación y fotografías en LinkedIn</a></article>
-        <article><h3>Workshop en Mercado Libre</h3><p>Trabajo colaborativo sobre libre competencia, IA y desafíos corporativos.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
-        <article><h3>Visita a Global66</h3><p>Encuentro con profesionales para conocer la aplicación de inteligencia artificial.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
-        <article><h3>Women in Business</h3><p>Conversación sobre participación femenina en el derecho y el mundo corporativo.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
-        <article><h3>Galería en Instagram</h3><p>Fotografías de las actividades compartidas por CLiC.</p><a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Abrir Instagram de CLiC</a></article>
-      </div>
-    </template>
-    <template id="clic-informes-content">
-      <p>Biblioteca de publicaciones de CLiC.</p>
-      <div class="clic-archive-grid">
-        <article><h3>Primer informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
-        <article><h3>Segundo informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
-      </div>
-    </template>
     <style>
       .eyebrow::before,.news-card__more{display:none!important}
       .site-header__inner{gap:.65rem}
@@ -267,13 +248,12 @@
       @media(max-width:860px){.site-header .nav a:not(.btn),.site-header .nav .clic-nav-panel{font-size:1rem;padding:.7rem 1rem;text-align:left;white-space:normal}.site-header .nav .clic-nav-panel{width:100%}}
       .clic-search-trigger,.clic-nav-panel{border:0;background:transparent;color:inherit;font-family:var(--font-body),sans-serif;font-size:inherit;font-weight:600;line-height:inherit;letter-spacing:inherit;cursor:pointer;padding:.6rem .4rem}
       #primary-nav .clic-nav-panel,#primary-nav .clic-search-trigger{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit}
-      .clic-modal,.clic-search-overlay,.clic-week,.clic-week-nav{font-family:var(--font-body),sans-serif}
-      .clic-modal h2,.clic-modal h3,.clic-archive-grid h3{font-family:var(--font-display),Georgia,serif}
+      .clic-search-overlay,.clic-week,.clic-week-nav{font-family:var(--font-body),sans-serif}
+      .clic-archive-grid h3{font-family:var(--font-display),Georgia,serif}
       .clic-search-trigger{display:inline-flex;align-items:center}
-      .clic-agenda{background:#f6fafb}
       .clic-week-nav{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0}
       .clic-week-nav strong{margin-right:auto;text-transform:capitalize}
-      .clic-week-nav button,.clic-modal-top button,.clic-search-field button{border:1px solid #a6c9d5;border-radius:8px;background:#fff;color:#196580;padding:.5rem .8rem;cursor:pointer;font:inherit}
+      .clic-week-nav button,.clic-search-field button{border:1px solid #a6c9d5;border-radius:8px;background:#fff;color:#196580;padding:.5rem .8rem;cursor:pointer;font:inherit}
       .clic-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
       .clic-week-day{background:#fff;border:1px solid #d9e7eb;border-radius:10px;min-height:155px;padding:1rem .65rem;min-width:0}
       .clic-week-day time{display:block;font-size:.88rem;font-weight:700}
@@ -281,18 +261,14 @@
       .clic-week-event{display:block;margin-top:.7rem;padding:.55rem;background:#e2f3f9;border-left:3px solid #2596be;font-size:.85rem;line-height:1.45}
       .clic-week-day.is-today{border-color:#2596be}
       .clic-agenda-foot{margin-top:1rem;color:#555}
-      .clic-agenda a,.clic-modal a{color:#196580;text-decoration:underline;text-underline-offset:3px}
+      .clic-agenda a{color:#196580;text-decoration:underline;text-underline-offset:3px}
       .clic-search-overlay{position:fixed;z-index:150;top:75px;left:0;right:0;background:white;border-bottom:1px solid #d9e7eb;box-shadow:0 12px 20px #1c1c1c20;padding:1.5rem 0}
-      .clic-search-overlay[hidden],.clic-modal-backdrop[hidden]{display:none}
+      .clic-search-overlay[hidden]{display:none}
       .clic-search-inner label{display:block;font-weight:700;margin-bottom:.6rem}
       .clic-search-field{display:flex;gap:.5rem}
       .clic-search-field input{width:100%;padding:.8rem;border:1px solid #a6c9d5;border-radius:8px;font:inherit}
       #clic-global-results{display:grid;gap:.35rem;margin-top:1rem}
       #clic-global-results a{padding:.5rem;color:#196580}
-      .clic-modal-backdrop{position:fixed;inset:0;z-index:200;background:#101b20a8;display:flex;align-items:center;justify-content:center;padding:1rem}
-      .clic-modal{background:#fff;border-radius:14px;width:min(880px,100%);max-height:85vh;overflow:auto;padding:1.5rem;box-shadow:0 20px 60px #0003}
-      .clic-modal-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-      .clic-modal-top h2{margin:0;font-size:1.7rem}
       .clic-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
       .clic-archive-visual{margin:0;overflow:hidden;border-radius:10px;background:#e2f3f9}.clic-archive-visual img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .4s}.clic-archive-visual:hover img{transform:scale(1.04)}.clic-archive-visual figcaption{font-size:.8rem;padding:.5rem;color:#555}
       .clic-archive-grid article{padding:1.25rem;border:1px solid #d9e7eb;border-radius:10px}
@@ -323,32 +299,6 @@
         document.getElementById('clic-week-next').addEventListener('click',()=>{start.setDate(start.getDate()+7);renderWeek()});
         document.getElementById('clic-week-today').addEventListener('click',()=>{start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);renderWeek()});
         renderWeek();
-        const overlay=document.getElementById('clic-site-search'),search=document.getElementById('clic-global-input'),results=document.getElementById('clic-global-results'),trigger=document.getElementById('clic-search-open');
-        const sections=[['Inicio','index.html'],['Quiénes somos','quienes-somos.html'],['Pilares','pilares.html'],['Equipo','equipo.html'],['Qué hacemos','index.html#hacemos'],['Novedades','novedades.html'],['Calendario de actividades','agenda.html'],['Postulaciones','participa.html'],['Archivo de actividades','archivo.html'],['Biblioteca de informes','informes.html']];
-        function closeSearch(){overlay.hidden=true;trigger.setAttribute('aria-expanded','false')}
-        trigger.addEventListener('click',()=>{overlay.hidden=!overlay.hidden;trigger.setAttribute('aria-expanded',String(!overlay.hidden));if(!overlay.hidden)search.focus()});
-        document.getElementById('clic-search-close').addEventListener('click',closeSearch);
-        search.addEventListener('input',()=>{results.replaceChildren();const q=search.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();if(!q)return;
-          sections.filter(x=>x[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)).forEach(([label,href])=>{
-            const a=document.createElement('a');a.href=href;a.textContent=label;a.addEventListener('click',closeSearch);results.append(a)});
-          if(!results.children.length)results.textContent='No se encontraron resultados.';
-        });
-        const modal=document.getElementById('clic-modal'),modalContent=document.getElementById('clic-modal-content'),modalTitle=document.getElementById('clic-modal-title');
-        let previousFocus=null;
-        function openPanel(kind){previousFocus=document.activeElement;modalTitle.textContent=kind==='archivo'?'Archivo de actividades':'Biblioteca de informes';modalContent.replaceChildren(document.getElementById('clic-'+kind+'-content').content.cloneNode(true));modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('clic-modal-close').focus()}
-        function closePanel(){modal.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
-        document.querySelectorAll('.clic-nav-panel').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.target)));
-        // Permite abrir búsqueda, archivo e informes desde otras páginas del sitio.
-        function openHashDestination(){
-          const target=decodeURIComponent(location.hash.slice(1));
-          if(target==='archivo'||target==='informes')openPanel(target);
-          else if(target==='buscar'){overlay.hidden=false;trigger.setAttribute('aria-expanded','true');search.focus()}
-        }
-        window.addEventListener('hashchange',openHashDestination);
-        openHashDestination();
-        document.getElementById('clic-modal-close').addEventListener('click',closePanel);
-        modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
-        document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)closePanel();else closeSearch()}});
       });
     </script>
 
@@ -378,8 +328,6 @@
     </style>
 <style>
 /* Navegación institucional: un solo sistema tipográfico y de espaciado */
-html{scroll-padding-top:95px}
-.clic-about{scroll-margin-top:95px}
 .clic-about__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);max-width:1050px;line-height:1.8}
 @media(max-width:650px){.clic-about__body{grid-template-columns:1fr}}
 .site-header .site-header__inner{max-width:1440px;width:100%;padding-inline:clamp(1rem,3vw,2.75rem);gap:clamp(.8rem,2vw,2rem)}
@@ -490,12 +438,15 @@ html{scroll-padding-top:95px}
         <div>
           <h2 class="footer__title">Navegación</h2>
           <ul class="footer__list">
-            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#inicio">Inicio</a></li>
             <li><a href="index.html#proposito">Quiénes somos</a></li>
             <li><a href="index.html#pilares">Pilares</a></li>
+            <li><a href="index.html#equipo">Equipo</a></li>
             <li><a href="index.html#novedades">Novedades</a></li>
             <li><a href="index.html#agenda">Agenda</a></li>
-            <li><a href="equipo.html">Equipo</a></li>
+            <li><a href="index.html#archivo">Archivo de actividades</a></li>
+            <li><a href="index.html#informes">Informes</a></li>
+            <li><a href="index.html#unete">Participa</a></li>
           </ul>
         </div>
 
@@ -519,7 +470,7 @@ html{scroll-padding-top:95px}
     </div>
   </footer>
 
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/clic-polish.js" defer></script>
+  <script src="assets/js/main.js?v=80015767ae" defer></script>
+  <script src="assets/js/clic-polish.js?v=4f4812b87b" defer></script>
 </body>
 </html>
