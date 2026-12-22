@@ -118,14 +118,20 @@
           
         </div>
 
-        <figure class="quote-card hero-anim hero-anim--settle" style="--seq: 2">
+        <figure class="clic-editorial-art hero-anim hero-anim--settle" style="--seq: 2" aria-label="Identidad visual editorial de CLiC">
+          <div class="clic-art-frame">
+            <span class="clic-art-orbit" aria-hidden="true"></span>
+            <div class="clic-art-title"><span>Ideas que</span><strong>mueven</strong><span>mercados.</span></div>
+            <span class="clic-art-stamp">CLiC · Chile</span>
+          </div>
+          <figcaption>Una comunidad que conecta conocimiento, personas y oportunidades.</figcaption>
+        </figure>
+        <div hidden>
           <span class="quote-card__mark" aria-hidden="true">&ldquo;</span>
           <blockquote>
             Creemos en el poder de la libre competencia, las buenas prácticas
             corporativas y el liderazgo joven para impulsar los mercados.
-          </blockquote>
-          <figcaption>Manifiesto CLIC</figcaption>
-        </figure>
+          </blockquote><figcaption>Manifiesto CLIC</figcaption></figure></div>
       </div>
     </section>
 
@@ -203,33 +209,33 @@
           <h2 class="section__title">Tres claves que definen nuestro trabajo</h2>
         </div>
 
-        <div class="grid">
-          <article class="card reveal reveal--card">
+        <div class="grid clic-collapsible-grid">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Libre competencia</h3>
+            <h3 class="card__title">Libre competencia</h3></summary>
             <p>
               Entender cómo funcionan los mercados, por qué se protegen y qué papel
               cumple la regulación en el desarrollo económico del país.
             </p>
-          </article>
+          </details>
 
-          <article class="card reveal reveal--card">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Buenas prácticas corporativas</h3>
+            <h3 class="card__title">Buenas prácticas corporativas</h3></summary>
             <p>
               Compliance, ética empresarial y gobierno corporativo como estándar
               profesional, no como trámite.
             </p>
-          </article>
+          </details>
 
-          <article class="card reveal reveal--card">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Liderazgo joven</h3>
+            <h3 class="card__title">Liderazgo joven</h3></summary>
             <p>
               Formación aplicada y relaciones estratégicas para que cada estudiante
               desarrolle criterio propio y capacidad de liderar.
             </p>
-          </article>
+          </details>
         </div>
       </div>
     </section>
@@ -242,42 +248,42 @@
           <h2 class="section__title">Formación aplicada, comunidad y red profesional</h2>
         </div>
 
-        <div class="grid">
-          <article class="card reveal reveal--card">
+        <div class="grid clic-collapsible-grid">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Formación</h3>
+            <h3 class="card__title">Formación</h3></summary>
             <p>
               Ciclos de charlas, talleres y seminarios con académicos, autoridades
               y profesionales del ecosistema de libre competencia.
             </p>
-          </article>
+          </details>
 
-          <article class="card reveal reveal--card">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Comunidad</h3>
+            <h3 class="card__title">Comunidad</h3></summary>
             <p>
               Un espacio interuniversitario y multidisciplinario donde estudiantes
               de distintas carreras trabajan en conjunto.
             </p>
-          </article>
+          </details>
 
-          <article class="card reveal reveal--card">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Vinculación</h3>
+            <h3 class="card__title">Vinculación</h3></summary>
             <p>
               Relaciones estratégicas con estudios, empresas, universidades e
               instituciones que trabajan en competencia y compliance.
             </p>
-          </article>
+          </details>
 
-          <article class="card reveal reveal--card">
+          <details class="card reveal reveal--card clic-reveal-card"><summary>
             
-            <h3 class="card__title">Difusión</h3>
+            <h3 class="card__title">Difusión</h3></summary>
             <p>
               Contenido y análisis para acercar la libre competencia y las buenas
               prácticas corporativas a la comunidad universitaria.
             </p>
-          </article>
+          </details>
         </div>
       </div>
     </section>
@@ -443,6 +449,28 @@
       });
     </script>
 
+<style>
+      .clic-editorial-art{margin:0;min-width:0}
+      .clic-art-frame{position:relative;isolation:isolate;overflow:hidden;min-height:365px;border-radius:6px;background:linear-gradient(145deg,#f7fbfd 0%,#d5eef6 58%,#2596be 58%,#14769a 100%);display:flex;flex-direction:column;justify-content:center;padding:2.5rem;box-shadow:12px 12px 0 #1c1c1c}
+      .clic-art-frame::before{content:'';position:absolute;width:240px;height:240px;background:#2596be;border-radius:50%;right:-45px;top:-80px;opacity:.75;z-index:-1}
+      .clic-art-frame::after{content:'';position:absolute;width:170%;height:65%;left:-25%;bottom:-37%;border:1.5px solid #1c1c1c;border-radius:50%;transform:rotate(-18deg);z-index:-1}
+      .clic-art-orbit{position:absolute;right:12%;top:12%;width:70px;height:70px;border:1.5px dashed #1c1c1c;border-radius:50%;animation:clicOrbit 20s linear infinite}
+      .clic-art-title{display:grid;line-height:1.02;letter-spacing:-.04em;color:#1c1c1c;font-family:var(--font-display),Georgia,serif;font-size:clamp(2.5rem,5vw,4.6rem)}
+      .clic-art-title strong{font-family:var(--font-body),sans-serif;font-weight:900;text-transform:uppercase;color:white;text-shadow:2px 2px #1c1c1c;transform:rotate(-3deg);width:max-content;max-width:100%}
+      .clic-art-stamp{position:absolute;bottom:1.2rem;right:1.3rem;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:white}
+      .clic-editorial-art figcaption{margin-top:1rem;font-size:.9rem;color:#5c5c5c}
+      .clic-reveal-card{cursor:default}
+      .clic-reveal-card summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;min-height:3rem}
+      .clic-reveal-card summary::-webkit-details-marker{display:none}
+      .clic-reveal-card summary::after{content:'+';font-family:var(--font-body);font-size:1.6rem;color:#196580;flex-shrink:0}
+      .clic-reveal-card[open] summary::after{content:'−'}
+      .clic-reveal-card summary:focus-visible{outline:3px solid #2596be;outline-offset:4px}
+      .clic-reveal-card p{margin-top:1rem;animation:clicReveal .25s ease-out}
+      @keyframes clicReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes clicOrbit{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){.clic-art-orbit,.clic-reveal-card p{animation:none}}
+      @media(max-width:600px){.clic-art-frame{min-height:280px;padding:1.4rem;box-shadow:6px 6px 0 #1c1c1c}}
+    </style>
     <!-- ===================== CTA ===================== -->
     <section class="cta-band" id="unete">
       <div class="wrap cta-band__inner">
