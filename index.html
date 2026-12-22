@@ -36,7 +36,7 @@
        página se ve completa y quieta, nunca en blanco. -->
   <script>document.documentElement.classList.add("js");</script>
 
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=b458877848" />
 
   <!-- Datos de la organización para buscadores. Se generan desde
        data/contacto.json — no editar a mano. -->
@@ -58,7 +58,7 @@
   }
   </script>
   <!-- clic:fin datos-organizacion -->
-  <link rel="stylesheet" href="assets/css/clic-polish.css?v=a207ed8b71" />
+  <link rel="stylesheet" href="assets/css/clic-polish.css?v=67ee957a96" />
 </head>
 
 <body>
@@ -102,7 +102,6 @@
     <section class="hero" id="inicio">
       <div class="wrap hero__grid clic-hero-clean">
         <div>
-          <p class="clic-section-badge">Inicio · CLiC</p>
           <!-- El hero entra secuenciado al cargar. --seq es el turno de cada
                pieza; el retardo lo calcula el CSS (80ms + seq × 90ms). -->
           <h1 class="hero__title hero-anim" style="--seq: 0">
@@ -125,7 +124,6 @@
     <section class="section clic-about" id="proposito" aria-labelledby="clic-about-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="clic-section-badge">Quiénes somos</p>
           <h2 class="section__title" id="clic-about-title">Una comunidad que conecta talento, conocimiento y oportunidades</h2>
           <p class="lede">CLiC es una organización interuniversitaria, autónoma, apolítica y sin fines de lucro, que reúne a jóvenes interesados en la libre competencia y las buenas prácticas corporativas.</p>
         </div>
@@ -136,7 +134,6 @@
 
         <div id="hacemos" role="group" aria-labelledby="hacemos-title">
           <div class="section__head reveal reveal--soft">
-            <p class="clic-section-badge">Qué hacemos</p>
             <h2 class="section__title" id="hacemos-title">Formación aplicada, comunidad y red profesional</h2>
           </div>
 
@@ -152,7 +149,6 @@
     <section class="section section--alt" id="pilares">
       <div class="wrap">
         <div class="section__head reveal reveal--soft">
-          <p class="clic-section-badge">Nuestros pilares</p>
           <h2 class="section__title">Tres claves que definen nuestro trabajo</h2>
         </div>
 
@@ -166,7 +162,6 @@
     <section class="section" id="equipo" aria-labelledby="equipo-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="clic-section-badge">Directiva CLiC</p>
           <h2 class="section__title" id="equipo-title">Nuestro equipo</h2>
           <p class="lede">Un grupo multidisciplinario de jóvenes que impulsa la formación en libre competencia y buenas prácticas corporativas en Chile.</p>
         </div>
@@ -253,7 +248,6 @@
     <section class="section section--alt" id="novedades">
       <div class="wrap">
         <div class="section__head reveal reveal--soft">
-          <p class="clic-section-badge">Novedades</p>
           <h2 class="section__title">Lo último de CLIC</h2>
           <p class="lede">
             Actividades, convocatorias y contenidos. Síguenos en redes para no
@@ -295,7 +289,7 @@
     <!-- Agenda semanal -->
     <section class="section clic-agenda" id="agenda">
       <div class="wrap">
-        <div class="section__head"><p class="clic-section-badge">Agenda CLiC</p><h2 class="section__title">Calendario de actividades</h2><p class="lede">Consulta la semana y revisa las actividades de CLiC. Las fechas pasadas se conservan como registro.</p></div>
+        <div class="section__head"><h2 class="section__title">Calendario de actividades</h2><p class="lede">Consulta la semana y revisa las actividades de CLiC. Las fechas pasadas se conservan como registro.</p></div>
         <div class="clic-week-nav"><button type="button" id="clic-week-prev" aria-label="Semana anterior">‹</button><strong id="clic-week-title"></strong><button type="button" id="clic-week-next" aria-label="Semana siguiente">›</button><button type="button" id="clic-week-today">Esta semana</button></div>
         <div id="clic-week" class="clic-week" aria-label="Agenda semanal"></div>
         <p class="clic-agenda-foot">Las actividades futuras solo se incorporan cuando su fecha está confirmada. <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Revisa las convocatorias en Instagram</a>.</p>
@@ -305,7 +299,6 @@
     <section class="section" id="archivo" aria-labelledby="archivo-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="clic-section-badge">Archivo de actividades</p>
           <h2 class="section__title" id="archivo-title">Encuentros, visitas y talleres</h2>
           <p class="lede">Registro de nuestras actividades, con acceso a fotografías y publicaciones originales.</p>
         </div>
@@ -322,7 +315,6 @@
     <section class="section" id="informes" aria-labelledby="informes-title">
       <div class="wrap">
         <div class="section__head">
-          <p class="clic-section-badge">Informes CLiC</p>
           <h2 class="section__title" id="informes-title">Biblioteca de publicaciones de CLiC</h2>
         </div>
         <div class="clic-archive-grid">
@@ -340,7 +332,7 @@
       </div>
     </div>
     <style>
-      .eyebrow::before,.news-card__more{display:none!important}
+      .news-card__more{display:none!important}
       .site-header__inner{gap:.65rem}
       .site-header .nav{gap:.15rem}
       .site-header .nav a:not(.btn),.site-header .nav .clic-nav-panel{white-space:nowrap;font-size:.79rem;padding:.5rem .55rem;line-height:1.3}
