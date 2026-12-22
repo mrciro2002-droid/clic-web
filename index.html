@@ -122,6 +122,21 @@
       </div>
     </section>
 
+    <!-- ===================== QUIÉNES SOMOS ===================== -->
+    <section class="section clic-about" id="proposito" aria-labelledby="clic-about-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Quiénes somos</p>
+          <h2 class="section__title" id="clic-about-title">Una comunidad que conecta talento, conocimiento y oportunidades</h2>
+          <p class="lede">CLiC es una organización interuniversitaria, autónoma, apolítica y sin fines de lucro, que reúne a estudiantes interesados en la libre competencia y las buenas prácticas corporativas.</p>
+        </div>
+        <div class="clic-about__body">
+          <p>Promovemos la formación aplicada y el encuentro entre estudiantes, profesionales, empresas e instituciones. Buscamos acercar los desafíos reales de los mercados a quienes serán parte de su futuro.</p>
+          <p>Trabajamos desde una mirada interdisciplinaria, fomentando el aprendizaje, la colaboración y el liderazgo joven.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== PILARES ===================== -->
     <section class="section section--alt" id="pilares">
       <div class="wrap">
@@ -406,6 +421,10 @@
     </style>
 <style>
 /* Navegación institucional: un solo sistema tipográfico y de espaciado */
+html{scroll-padding-top:95px}
+.clic-about{scroll-margin-top:95px}
+.clic-about__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);max-width:1050px;line-height:1.8}
+@media(max-width:650px){.clic-about__body{grid-template-columns:1fr}}
 .site-header .site-header__inner{max-width:1440px;width:100%;padding-inline:clamp(1rem,3vw,2.75rem);gap:clamp(.8rem,2vw,2rem)}
 .site-header .nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.15rem,.45vw,.5rem);flex-wrap:nowrap;min-width:0}
 .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel,.site-header .nav>.clic-search-trigger{
