@@ -101,7 +101,7 @@
 
     <!-- ===================== HERO ===================== -->
     <section class="hero">
-      <div class="wrap hero__grid">
+      <div class="wrap hero__grid clic-hero-clean">
         <div>
           <!-- El hero entra secuenciado al cargar. --seq es el turno de cada
                pieza; el retardo lo calcula el CSS (80ms + seq × 90ms). -->
@@ -118,80 +118,6 @@
           
         </div>
 
-        <figure class="clic-editorial-art hero-anim hero-anim--settle" style="--seq: 2" aria-label="Identidad visual editorial de CLiC">
-          <div class="clic-art-frame"><img class="clic-art-photo" src="assets/img/clic-estudiantes.jpg" alt="Collage editorial de estudiantes y paisaje urbano de Santiago" loading="eager">
-            <span class="clic-art-orbit" aria-hidden="true"></span>
-            <div class="clic-art-title"><span>Ideas que</span><strong>mueven</strong><span>mercados.</span></div>
-            <span class="clic-art-stamp">CLiC · Chile</span>
-          </div>
-          <figcaption>Conectamos ideas, talento y oportunidades.</figcaption>
-        </figure>
-</div>
-    </section>
-
-    <!-- ===================== DESAFÍO / PROPÓSITO / VISIÓN ===================== -->
-    <section class="section" id="proposito">
-      <div class="wrap">
-        <div class="section__head reveal reveal--soft">
-          <p class="eyebrow">Quiénes somos</p>
-          <h2 class="section__title">Una respuesta joven a los desafíos de los mercados</h2>
-          <p class="lede">
-            Nacimos porque la formación universitaria, por sí sola, ya no basta para
-            enfrentar una economía que exige innovación, sostenibilidad y confianza.
-          </p>
-        </div>
-
-        <div class="pillars">
-          <article class="pillar reveal reveal--left">
-            <h3 class="pillar__label">
-              Desafío
-            </h3>
-            <div class="pillar__body">
-              <p>
-                La economía está enfrentando grandes retos para generar
-                <strong>innovación, sostenibilidad y confianza</strong>. Los jóvenes
-                necesitan prepararse para afrontar este escenario, pero la sola
-                formación universitaria ya no basta.
-              </p>
-              <p>
-                Creemos que la libre competencia, las buenas prácticas corporativas
-                y el liderazgo joven son las claves que necesitan. Así nace una
-                oportunidad: creamos <strong>CLIC</strong>, la Cámara Universitaria
-                de Libre Competencia de Chile.
-              </p>
-            </div>
-          </article>
-
-          <article class="pillar reveal reveal--left">
-            <h3 class="pillar__label">
-              Propósito
-            </h3>
-            <div class="pillar__body">
-              <p>
-                Somos la primera organización <strong>autónoma, apolítica, sin fines
-                de lucro, multidisciplinaria e interuniversitaria</strong> que forma
-                estudiantes en libre competencia y buenas prácticas corporativas.
-              </p>
-              <p>
-                En CLIC los jóvenes conectan, crecen e impulsan su liderazgo a través
-                de formación aplicada y relaciones estratégicas.
-              </p>
-            </div>
-          </article>
-
-          <article class="pillar reveal reveal--left">
-            <h3 class="pillar__label">
-              Visión
-            </h3>
-            <div class="pillar__body">
-              <p>
-                Nos proyectamos como una comunidad de <strong>jóvenes líderes para los
-                mercados en Chile y América Latina</strong>, que fomenten el desarrollo
-                económico desde la innovación, la sostenibilidad y la confianza.
-              </p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -477,6 +403,47 @@
       @media(prefers-reduced-motion:reduce){.clic-art-orbit,.clic-reveal-card p{animation:none}}
       @media(max-width:600px){.clic-art-frame{min-height:280px;padding:1.4rem;box-shadow:6px 6px 0 #1c1c1c}}
     </style>
+<style>
+/* Navegación institucional: un solo sistema tipográfico y de espaciado */
+.site-header .site-header__inner{max-width:1440px;width:100%;padding-inline:clamp(1rem,3vw,2.75rem);gap:clamp(.8rem,2vw,2rem)}
+.site-header .nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.15rem,.45vw,.5rem);flex-wrap:nowrap;min-width:0}
+.site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel,.site-header .nav>.clic-search-trigger{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  margin:0;padding:.55rem clamp(.48rem,.65vw,.8rem);font-family:var(--font-body),sans-serif!important;
+  font-size:clamp(.78rem,.83vw,.9rem)!important;font-weight:500!important;line-height:1.35!important;
+  letter-spacing:0!important;text-transform:none!important;color:var(--ink);white-space:nowrap;
+  background:transparent;border:0;border-radius:8px;text-decoration:none;cursor:pointer
+}
+.site-header .nav>.clic-nav-panel:hover,.site-header .nav>.clic-search-trigger:hover{background:var(--blue-50);color:var(--accent-dark)}
+.site-header .nav>.clic-search-trigger{padding:.55rem .45rem;flex-shrink:0}
+.site-header .nav>.clic-search-trigger svg{width:19px;height:19px}
+.site-header .header__cta{font-family:var(--font-body),sans-serif;font-size:.84rem!important;line-height:1.2!important;
+  font-weight:600!important;padding:.75rem 1.2rem;border-radius:9px;min-height:42px;white-space:nowrap}
+.hero .clic-hero-clean{grid-template-columns:minmax(0,1fr)!important;max-width:1000px;margin-inline:auto}
+.hero .clic-hero-clean>div{max-width:920px}
+.hero .clic-hero-clean .hero__title{max-width:900px;text-wrap:balance}
+.hero .clic-hero-clean .hero__text{max-width:760px}
+@media(min-width:861px) and (max-width:1250px){
+  .site-header .header__cta{display:none}
+  .site-header .site-header__inner{gap:.6rem}
+  .site-header .nav{gap:0}
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel{font-size:.77rem!important;padding-inline:.4rem}
+}
+@media(max-width:860px){
+  .site-header .nav{display:none}
+  .site-header .nav.is-open,.site-header .nav.nav--open,.site-header .nav[aria-hidden="false"]{display:flex}
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel,.site-header .nav>.clic-search-trigger{
+    width:100%;min-height:46px;justify-content:flex-start;text-align:left;padding:.7rem 1rem;
+    font-size:1rem!important;white-space:normal
+  }
+  .site-header .header__cta{display:none}
+  .hero .clic-hero-clean{padding-block:clamp(2rem,6vw,4rem)}
+  .hero .clic-hero-clean .hero__title{font-size:clamp(2.6rem,10vw,4.5rem);overflow-wrap:break-word}
+}
+@media(min-width:861px) and (max-width:1080px){
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel{font-size:.72rem!important;padding-inline:.3rem}
+}
+</style>
     <!-- ===================== CTA ===================== -->
     <section class="cta-band" id="unete">
       <div class="wrap cta-band__inner">
