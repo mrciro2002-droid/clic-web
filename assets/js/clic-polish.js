@@ -4,11 +4,71 @@ document.addEventListener('DOMContentLoaded',()=>{
  groups.forEach(group=>group.querySelectorAll('details').forEach(detail=>{
   detail.addEventListener('toggle',()=>{if(detail.open)group.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false})});
  }));
+
+ // Enlace activo, incluso cuando la página se abre con un fragmento.
  const nav=document.querySelector('#primary-nav');
- if(nav){const page=location.pathname.split('/').pop()||'index.html';nav.querySelectorAll('a[href]').forEach(a=>{const target=a.getAttribute('href').split('#')[0];if(target===page){a.setAttribute('aria-current','page')}else a.removeAttribute('aria-current')})}
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduced&&'IntersectionObserver' in window){
-  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('clic-in-view');io.unobserve(e.target)}}),{threshold:.08});
-  document.querySelectorAll('.clic-about__body>*,.clic-news-guide>*,.clic-week,.clic-photo-slot').forEach(el=>{el.classList.add('clic-enter');io.observe(el)});
+ if(nav){
+  const page=location.pathname.split('/').pop()||'index.html';
+  nav.querySelectorAll('a[href]').forEach(a=>{
+   const href=a.getAttribute('href');
+   const target=href.split('#')[0]||'index.html';
+   const isCurrent=target===page;
+   if(isCurrent){a.setAttribute('aria-current','page');a.classList.add('clic-active')}
+   else{a.removeAttribute('aria-current');a.classList.remove('clic-active')}
+  });
  }
+ // Revelado gradual de toda la interfaz (no solo la portada).
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let observer=null;
+ const selectors=[
+  'main .hero__title','main .hero__text','main .section__head',
+  'main .section__title','main .lede','main .clic-about__body > *',
+  'main .clic-reveal-card','main .news-card','main .clic-news-guide article',
+  'main .clic-archive-grid article','main .clic-week-nav','main .clic-week',
+  'main .cta-band__inner > *','main .team-card','main .team-grid > *',
+  'main .clic-photo-slot','main .grid > article','main .grid > a',
+  'main .section > .wrap > p','footer .footer__grid > *'
+ ];
+ const targets=[...new Set([...document.querySelectorAll(selectors.join(','))])].filter(el=>{
+  return !el.closest('[hidden],template')&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
+ });
+ function clearMotion(){
+  if(observer){observer.disconnect();observer=null}
+  targets.forEach(el=>el.classList.remove('clic-scroll-ready'));
+ }
+ function startMotion(){
+  if(motion.matches||!('IntersectionObserver' in window)){clearMotion();return}
+  clearMotion();
+  observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){
+     entry.target.classList.add('clic-scroll-visible');
+     observer.unobserve(entry.target);
+    }
+   });
+  },{threshold:0.07,rootMargin:'0px 0px -25px 0px'});
+  targets.forEach((el,i)=>{
+   el.classList.add('clic-scroll-reveal');
+   el.style.setProperty('--clic-delay',((i%3)*65)+'ms');
+   const rect=el.getBoundingClientRect();
+   if(rect.top<window.innerHeight*0.92&&rect.bottom>0){el.classList.add('clic-scroll-visible')}
+   else{el.classList.add('clic-scroll-ready');observer.observe(el)}
+  });
+ }
+ startMotion();
+ motion.addEventListener('change',startMotion);
+ // Parallax muy sutil solo en fondos decorativos, nunca en textos o controles.
+ const decorative=[...document.querySelectorAll('.clic-about')];
+ let pending=false;
+ function updateParallax(){
+  pending=false;
+  if(motion.matches)return;
+  decorative.forEach(el=>{
+   const rect=el.getBoundingClientRect();
+   if(rect.bottom<0||rect.top>innerHeight)return;
+   const progress=(innerHeight-rect.top)/(innerHeight+rect.height);
+   el.style.setProperty('--clic-parallax-y',((progress-.5)*16).toFixed(1)+'px');
+  });
+ }
+ window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateParallax)}},{passive:true});
 });
