@@ -246,3 +246,26 @@ h1,h2,h3,.hero__title,.section__title,.cta-band__title{font-family:var(--font-di
 }
 #archivo article.clic-photo-archive .clic-photo-archive-body h3{margin:0}
 #archivo article.clic-photo-archive .clic-photo-archive-body a{margin-top:auto}
+
+/* CLiC: ampliación editorial de fotografía y acento coral cálido */
+:root{--clic-coral:#d66c55;--clic-coral-light:#fff0e9}
+.hero .clic-hero-clean{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+.clic-hero-photo{margin:0;min-width:0;aspect-ratio:4/5;max-height:510px;overflow:hidden;border-radius:14px 70px 14px 14px;background:#e4eef0;box-shadow:20px 20px 0 #d66c5524}
+.clic-hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#novedades .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3rem}
+#novedades .news-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;padding:0;border-radius:13px;text-decoration:none}
+#novedades .clic-news-photo{display:block;width:100%;height:clamp(160px,17vw,240px);object-fit:cover;object-position:center}
+#novedades .news-card:nth-child(2) .clic-news-photo{object-position:center 35%}
+#novedades .news-card h3{padding:1.2rem 1.3rem 0;margin:0}
+#novedades .news-card p{padding:0 1.3rem;margin:.65rem 0 1rem;flex:1}
+#novedades .news-card .news-card__more{margin:0 1.3rem 1.4rem;color:#a54b36}
+#novedades .news-card:nth-child(2){border-top:4px solid var(--clic-coral)}
+#novedades .news-card:nth-child(2) .clic-news-photo{margin-top:-4px}
+#archivo .clic-photo-archive:nth-child(3n+2){border-bottom:3px solid var(--clic-coral)}
+#informes .clic-report-card:nth-child(2) .clic-report-cover{background:linear-gradient(140deg,#f8e6dd,#e7a58d 75%,#d66c55)}
+.clic-activity-visual img{width:100%;height:clamp(190px,24vw,330px);max-height:none;object-fit:cover;object-position:center}
+#pilares .clic-activity-visual img,#hacemos .clic-activity-visual img{aspect-ratio:16/10}
+#pilares .clic-reveal-card:nth-child(2),#hacemos .clic-reveal-card:nth-child(2){border-top:3px solid var(--clic-coral)}
+#pilares .clic-reveal-card:nth-child(2) summary:hover,#hacemos .clic-reveal-card:nth-child(2) summary:hover{background:var(--clic-coral-light)}
+@media(max-width:900px){.hero .clic-hero-clean{grid-template-columns:1fr}.clic-hero-photo{aspect-ratio:16/9;max-height:370px;border-radius:14px 48px 14px 14px}#novedades .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){#novedades .grid{grid-template-columns:1fr}#novedades .clic-news-photo{height:210px}.clic-hero-photo{aspect-ratio:4/3;max-height:320px;box-shadow:9px 9px 0 #d66c5524}.clic-activity-visual img{height:220px}}
