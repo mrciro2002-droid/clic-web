@@ -2,6 +2,15 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const groups=document.querySelectorAll('.clic-collapsible-grid');
  groups.forEach(group=>group.querySelectorAll('details').forEach(detail=>{
+  // La cabecera ocupa toda la tarjeta cerrada; la superficie abierta
+  // también responde, sin interferir con enlaces ni selección de texto.
+  detail.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   if(event.target.closest('summary,a,button,input,select,textarea,label,[contenteditable],[role="button"]'))return;
+   if(window.getSelection()?.isCollapsed===false)return;
+   detail.open=!detail.open;
+   if(!detail.open)detail.querySelector('summary').focus({preventScroll:true});
+  });
   detail.addEventListener('toggle',()=>{if(detail.open)group.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false})});
  }));
 
@@ -13,7 +22,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const results=document.getElementById('clic-global-results');
   const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const synonyms={
-   equipo:'directiva', agenda:'calendario de actividades',
+   equipo:'directiva', agenda:'próximas actividades calendario de actividades',
    informes:'biblioteca de publicaciones', unete:'postulaciones inscripciones contacto'
   };
   const entries=[];

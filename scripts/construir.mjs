@@ -128,7 +128,7 @@ function tarjetaNovedad(item) {
   const enlace = enlaceSeguro(item.enlace);
   const titulo = escapar(limitar(item.titulo, 60, "Título de novedad"));
   const resumen = escapar(limitar(item.resumen, 180, `Resumen de "${item.titulo}"`));
-  const etiqueta = escapar(limitar(item.etiqueta, 22, "Etiqueta"));
+
 
   const abre = enlace
     ? `<a class="news-card reveal reveal--card" href="${escapar(enlace)}" target="_blank" rel="noopener noreferrer">`
@@ -139,7 +139,7 @@ function tarjetaNovedad(item) {
     : "";
 
   return `          ${abre}
-            <span class="news-card__tag">${etiqueta}</span>
+
             <h3 class="news-card__title">${titulo}</h3>
             <p>${resumen}</p>${masInfo}
           ${cierra}`;
@@ -316,7 +316,7 @@ const bloques = {
   novedades: novedades.length
     ? novedades.map(tarjetaNovedad).join("\n\n")
     : `          <article class="news-card reveal reveal--card">
-            <span class="news-card__tag">Novedades</span>
+
             <h3 class="news-card__title">Pronto habrá novedades</h3>
             <p>Estamos preparando las próximas actividades. Síguenos en redes para enterarte primero.</p>
           </article>`,
