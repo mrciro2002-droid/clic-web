@@ -17,6 +17,42 @@ document.addEventListener('DOMContentLoaded',()=>{
    else{a.removeAttribute('aria-current');a.classList.remove('clic-active')}
   });
  }
+ // Mantener sincronizado el menú con la sección que se está leyendo.
+ // En páginas independientes se conserva su botón activo; en Inicio, el
+ // indicador sigue el desplazamiento por las secciones disponibles.
+ if(nav){
+  const currentFile=location.pathname.split('/').pop()||'index.html';
+  const sectionLinks={
+   proposito:'quienes-somos.html',pilares:'pilares.html',
+   hacemos:'index.html',novedades:'novedades.html',
+   agenda:'agenda.html',unete:'participa.html'
+  };
+  const sections=[...document.querySelectorAll('main section[id]')].filter(el=>sectionLinks[el.id]&&getComputedStyle(el).display!=='none');
+  let lastActive='';
+  const setActive=href=>{
+   if(href===lastActive)return;
+   lastActive=href;
+   nav.querySelectorAll('a[href]').forEach(a=>{
+    const match=a.getAttribute('href').split('#')[0]===href;
+    a.classList.toggle('clic-active',match);
+    if(match)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+   });
+  };
+  if(currentFile==='index.html'&&sections.length){
+   let scheduled=false;
+   const syncActive=()=>{
+    scheduled=false;
+    const line=window.scrollY+Math.min(innerHeight*.35,250);
+    let selected='index.html';
+    for(const section of sections){if(section.offsetTop<=line)selected=sectionLinks[section.id]}
+    setActive(selected);
+   };
+   addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(syncActive)}},{passive:true});
+   addEventListener('resize',syncActive,{passive:true});
+   syncActive();
+  }else setActive(currentFile);
+ }
  // Revelado gradual de toda la interfaz (no solo la portada).
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
  let observer=null;
