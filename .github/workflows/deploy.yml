@@ -44,6 +44,12 @@ jobs:
         with:
           path: .
 
+      # El índice de artefactos de GitHub Actions puede tardar unos segundos
+      # en reflejar el paquete recién subido. Evita el error intermitente
+      # "No artifacts named github-pages were found".
+      - name: Esperar disponibilidad del artefacto
+        run: sleep 25
+
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4
