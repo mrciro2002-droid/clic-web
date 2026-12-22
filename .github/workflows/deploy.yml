@@ -14,7 +14,7 @@ permissions:
 # Un solo despliegue a la vez; no cancela el que ya está en curso.
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -38,6 +38,7 @@ jobs:
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
+      # Cada push genera un despliegue nuevo; no reutilizar intentos fallidos.
       - name: Empaquetar el sitio
         uses: actions/upload-pages-artifact@v3
         with:
