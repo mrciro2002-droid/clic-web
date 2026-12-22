@@ -365,7 +365,10 @@
     </template>
     <style>
       .eyebrow::before,.news-card__more{display:none!important}
-      .clic-search-trigger,.clic-nav-panel{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:.6rem .4rem}
+      .clic-search-trigger,.clic-nav-panel{border:0;background:transparent;color:inherit;font-family:var(--font-body),sans-serif;font-size:inherit;font-weight:600;line-height:inherit;letter-spacing:inherit;cursor:pointer;padding:.6rem .4rem}
+      #primary-nav .clic-nav-panel,#primary-nav .clic-search-trigger{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit}
+      .clic-modal,.clic-search-overlay,.clic-week,.clic-week-nav{font-family:var(--font-body),sans-serif}
+      .clic-modal h2,.clic-modal h3,.clic-archive-grid h3{font-family:var(--font-display),Georgia,serif}
       .clic-search-trigger{display:inline-flex;align-items:center}
       .clic-agenda{background:#f6fafb}
       .clic-week-nav{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0}
