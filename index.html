@@ -86,10 +86,10 @@
         <button type="button" class="clic-nav-panel" data-target="archivo" aria-controls="clic-modal" aria-haspopup="dialog">Archivo de actividades</button>
         <button type="button" class="clic-nav-panel" data-target="informes" aria-controls="clic-modal" aria-haspopup="dialog">Informes</button>
         <a href="equipo.html">Equipo</a>
-        <a class="btn btn--accent" href="#unete">Únete a CLIC</a>
+        <a class="btn btn--accent" href="#unete">Participa</a>
       </nav>
 
-      <a class="btn btn--accent header__cta" href="#unete">Únete a CLIC</a>
+      <a class="btn btn--accent header__cta" href="#unete">Participa</a>
     </div>
 
     <div class="scroll-progress" aria-hidden="true">
@@ -124,15 +124,9 @@
             <div class="clic-art-title"><span>Ideas que</span><strong>mueven</strong><span>mercados.</span></div>
             <span class="clic-art-stamp">CLiC · Chile</span>
           </div>
-          <figcaption>Una comunidad que conecta conocimiento, personas y oportunidades.</figcaption>
+          <figcaption>Conectamos ideas, talento y oportunidades.</figcaption>
         </figure>
-        <div hidden>
-          <span class="quote-card__mark" aria-hidden="true">&ldquo;</span>
-          <blockquote>
-            Creemos en el poder de la libre competencia, las buenas prácticas
-            corporativas y el liderazgo joven para impulsar los mercados.
-          </blockquote><figcaption>Manifiesto CLIC</figcaption></figure></div>
-      </div>
+</div>
     </section>
 
     <!-- ===================== DESAFÍO / PROPÓSITO / VISIÓN ===================== -->
@@ -371,6 +365,15 @@
     </template>
     <style>
       .eyebrow::before,.news-card__more{display:none!important}
+      .site-header__inner{gap:.65rem}
+      .site-header .nav{gap:.15rem}
+      .site-header .nav a:not(.btn),.site-header .nav .clic-nav-panel{white-space:nowrap;font-size:.79rem;padding:.5rem .55rem;line-height:1.3}
+      .site-header .nav .clic-nav-panel{border-radius:999px}
+      .site-header .nav .clic-nav-panel:hover{background:var(--blue-50);color:var(--accent-dark)}
+      .site-header .header__cta{white-space:nowrap;border-radius:999px;padding:.55rem 1rem;font-size:.8rem;line-height:1.3;flex-shrink:0}
+      .site-header .brand{flex-shrink:0}
+      @media(min-width:861px) and (max-width:1200px){.site-header .header__cta{display:none}.site-header .nav{margin-left:auto}}
+      @media(max-width:860px){.site-header .nav a:not(.btn),.site-header .nav .clic-nav-panel{font-size:1rem;padding:.7rem 1rem;text-align:left;white-space:normal}.site-header .nav .clic-nav-panel{width:100%}}
       .clic-search-trigger,.clic-nav-panel{border:0;background:transparent;color:inherit;font-family:var(--font-body),sans-serif;font-size:inherit;font-weight:600;line-height:inherit;letter-spacing:inherit;cursor:pointer;padding:.6rem .4rem}
       #primary-nav .clic-nav-panel,#primary-nav .clic-search-trigger{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit}
       .clic-modal,.clic-search-overlay,.clic-week,.clic-week-nav{font-family:var(--font-body),sans-serif}
@@ -453,14 +456,14 @@
 <style>
       .clic-editorial-art{margin:0;min-width:0}
       .clic-art-frame{position:relative;isolation:isolate;overflow:hidden;min-height:365px;border-radius:6px;background:linear-gradient(145deg,#f7fbfd 0%,#d5eef6 58%,#2596be 58%,#14769a 100%);display:flex;flex-direction:column;justify-content:center;padding:2.5rem;box-shadow:12px 12px 0 #1c1c1c}
-      .clic-art-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:saturate(1.05);transition:transform .7s ease}
+      .clic-art-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:saturate(1.05);transition:transform .7s ease}
       .clic-editorial-art:hover .clic-art-photo{transform:scale(1.045)}
-      .clic-art-frame::before{content:'';position:absolute;width:240px;height:240px;background:#2596be;border-radius:50%;right:-45px;top:-80px;opacity:.75;z-index:-1}
-      .clic-art-frame::after{content:'';position:absolute;width:170%;height:65%;left:-25%;bottom:-37%;border:1.5px solid #1c1c1c;border-radius:50%;transform:rotate(-18deg);z-index:-1}
-      .clic-art-orbit{position:absolute;right:12%;top:12%;width:70px;height:70px;border:1.5px dashed #1c1c1c;border-radius:50%;animation:clicOrbit 20s linear infinite}
-      .clic-art-title{background:#ffffffd9;padding:.5rem .8rem;width:max-content;max-width:100%;border-radius:3px;display:grid;line-height:1.02;letter-spacing:-.04em;color:#1c1c1c;font-family:var(--font-display),Georgia,serif;font-size:clamp(2.5rem,5vw,4.6rem)}
+      .clic-art-frame::before{z-index:1;pointer-events:none;content:'';position:absolute;width:240px;height:240px;background:#2596be;border-radius:50%;right:-45px;top:-80px;opacity:.75;z-index:-1}
+      .clic-art-frame::after{z-index:1;pointer-events:none;content:'';position:absolute;width:170%;height:65%;left:-25%;bottom:-37%;border:1.5px solid #1c1c1c;border-radius:50%;transform:rotate(-18deg);z-index:-1}
+      .clic-art-orbit{z-index:2;pointer-events:none;position:absolute;right:12%;top:12%;width:70px;height:70px;border:1.5px dashed #1c1c1c;border-radius:50%;animation:clicOrbit 20s linear infinite}
+      .clic-art-title{position:relative;z-index:3;background:#ffffffd9;padding:.5rem .8rem;width:max-content;max-width:100%;border-radius:3px;display:grid;line-height:1.02;letter-spacing:-.04em;color:#1c1c1c;font-family:var(--font-display),Georgia,serif;font-size:clamp(2.5rem,5vw,4.6rem)}
       .clic-art-title strong{font-family:var(--font-body),sans-serif;font-weight:900;text-transform:uppercase;color:white;text-shadow:2px 2px #1c1c1c;transform:rotate(-3deg);width:max-content;max-width:100%}
-      .clic-art-stamp{background:#196580;padding:.3rem .5rem;position:absolute;bottom:1.2rem;right:1.3rem;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:white}
+      .clic-art-stamp{z-index:3;background:#196580;padding:.3rem .5rem;position:absolute;bottom:1.2rem;right:1.3rem;font-size:.75rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:white}
       .clic-editorial-art figcaption{margin-top:1rem;font-size:.9rem;color:#5c5c5c}
       .clic-reveal-card{cursor:default}
       .clic-reveal-card summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;list-style:none;min-height:3rem}
