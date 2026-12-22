@@ -81,7 +81,10 @@
         <a href="#proposito">Quiénes somos</a>
         <a href="#pilares">Pilares</a>
         <a href="#novedades">Novedades</a>
-        <a href="#explora">Explora CLIC</a>
+        <a href="#agenda">Agenda</a>
+        <button type="button" class="clic-search-trigger" aria-label="Buscar en la página" aria-controls="clic-site-search" aria-expanded="false" id="clic-search-open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
+        <button type="button" class="clic-nav-panel" data-target="archivo" aria-controls="clic-modal" aria-haspopup="dialog">Archivo de actividades</button>
+        <button type="button" class="clic-nav-panel" data-target="informes" aria-controls="clic-modal" aria-haspopup="dialog">Informes</button>
         <a href="equipo.html">Equipo</a>
         <a class="btn btn--accent" href="#unete">Únete a CLIC</a>
       </nav>
@@ -103,7 +106,7 @@
           <!-- El hero entra secuenciado al cargar. --seq es el turno de cada
                pieza; el retardo lo calcula el CSS (80ms + seq × 90ms). -->
           <h1 class="hero__title hero-anim" style="--seq: 0">
-            Formamos a la próxima generación de <em>líderes de mercado</em>.
+            Formamos a la próxima generación de <em>jóvenes líderes</em>.
           </h1>
 
           <p class="hero__text hero-anim" style="--seq: 1">
@@ -112,37 +115,7 @@
             corporativas, con formación aplicada y redes reales.
           </p>
 
-          <div class="hero__actions hero-anim" style="--seq: 2">
-            <a class="btn btn--accent" href="#unete">
-              Postula a CLIC
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
-            <a class="btn btn--ghost" href="#proposito">Conoce el proyecto</a>
-          </div>
-
-          <dl class="hero__stats hero-anim" style="--seq: 3">
-            <div class="stat">
-              <dt class="stat__label">Organización</dt>
-              <!-- data-count activa el contador animado al entrar en pantalla.
-                   Sin JS se ve el texto tal cual está escrito aquí. -->
-              <dd class="stat__num" data-count="1" data-count-suffix="ª"
-                  data-count-duration="900">1ª</dd>
-              <dd class="stat__label">cámara universitaria de libre competencia en Chile</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat__label">Alcance</dt>
-              <dd class="stat__num">Inter&shy;universitaria</dd>
-              <dd class="stat__label">abierta a estudiantes de todo el país</dd>
-            </div>
-            <div class="stat">
-              <dt class="stat__label">Enfoque</dt>
-              <dd class="stat__num">Multi&shy;disciplinaria</dd>
-              <dd class="stat__label">derecho, economía, ingeniería y más</dd>
-            </div>
-          </dl>
+          
         </div>
 
         <figure class="quote-card hero-anim hero-anim--settle" style="--seq: 2">
@@ -171,7 +144,7 @@
         <div class="pillars">
           <article class="pillar reveal reveal--left">
             <h3 class="pillar__label">
-              <span class="pillar__num">01</span> Desafío
+              Desafío
             </h3>
             <div class="pillar__body">
               <p>
@@ -191,7 +164,7 @@
 
           <article class="pillar reveal reveal--left">
             <h3 class="pillar__label">
-              <span class="pillar__num">02</span> Propósito
+              Propósito
             </h3>
             <div class="pillar__body">
               <p>
@@ -208,7 +181,7 @@
 
           <article class="pillar reveal reveal--left">
             <h3 class="pillar__label">
-              <span class="pillar__num">03</span> Visión
+              Visión
             </h3>
             <div class="pillar__body">
               <p>
@@ -232,12 +205,7 @@
 
         <div class="grid">
           <article class="card reveal reveal--card">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3v18M4 7h16M7 7l-3 6a3 3 0 0 0 6 0L7 7ZM17 7l-3 6a3 3 0 0 0 6 0l-3-6Z" />
-              </svg>
-            </span>
+            
             <h3 class="card__title">Libre competencia</h3>
             <p>
               Entender cómo funcionan los mercados, por qué se protegen y qué papel
@@ -246,13 +214,7 @@
           </article>
 
           <article class="card reveal reveal--card">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3 4 6.5v5c0 4.6 3.2 8.5 8 9.5 4.8-1 8-4.9 8-9.5v-5L12 3Z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
+            
             <h3 class="card__title">Buenas prácticas corporativas</h3>
             <p>
               Compliance, ética empresarial y gobierno corporativo como estándar
@@ -261,14 +223,7 @@
           </article>
 
           <article class="card reveal reveal--card">
-            <span class="card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </span>
+            
             <h3 class="card__title">Liderazgo joven</h3>
             <p>
               Formación aplicada y relaciones estratégicas para que cada estudiante
@@ -289,7 +244,7 @@
 
         <div class="grid">
           <article class="card reveal reveal--card">
-            <span class="card__index">01</span>
+            
             <h3 class="card__title">Formación</h3>
             <p>
               Ciclos de charlas, talleres y seminarios con académicos, autoridades
@@ -298,7 +253,7 @@
           </article>
 
           <article class="card reveal reveal--card">
-            <span class="card__index">02</span>
+            
             <h3 class="card__title">Comunidad</h3>
             <p>
               Un espacio interuniversitario y multidisciplinario donde estudiantes
@@ -307,7 +262,7 @@
           </article>
 
           <article class="card reveal reveal--card">
-            <span class="card__index">03</span>
+            
             <h3 class="card__title">Vinculación</h3>
             <p>
               Relaciones estratégicas con estudios, empresas, universidades e
@@ -316,7 +271,7 @@
           </article>
 
           <article class="card reveal reveal--card">
-            <span class="card__index">04</span>
+            
             <h3 class="card__title">Difusión</h3>
             <p>
               Contenido y análisis para acercar la libre competencia y las buenas
@@ -369,132 +324,119 @@
       </div>
     </section>
 
-    <!-- Hub de actividades y participación: fuera de las regiones generadas por Pages CMS -->
-    <section class="section" id="explora" aria-labelledby="explora-title">
+    <!-- Agenda semanal y ventanas de archivo accesibles desde la navegación -->
+    <section class="section clic-agenda" id="agenda">
       <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Explora CLIC</p>
-          <h2 class="section__title" id="explora-title">Ideas, experiencias y oportunidades</h2>
-          <p class="lede">Encuentra nuestras iniciativas, actividades, agenda y formas de participar en un solo lugar.</p>
-        </div>
-        <div class="clic-hub-search">
-          <label for="clic-search"><strong>¿Qué estás buscando?</strong></label>
-          <input id="clic-search" type="search" placeholder="Buscar visitas, Forge, noticias, postulaciones…" autocomplete="off" aria-describedby="clic-search-status">
-          <p id="clic-search-status" role="status" aria-live="polite"></p>
-        </div>
-        <div class="clic-hub-grid" id="clic-hub-grid">
-          <article class="clic-hub-card" data-search="forge innovation lab innovación prototipado diseño servicios">
-            <span class="eyebrow">Iniciativas</span><h3>Forge · Innovation Lab</h3>
-            <p>Espacio de innovación y diseño colaborativo de productos y servicios.</p><a href="mailto:estudiantesclic@outlook.com?subject=Consulta%20Forge">Consultar por Forge →</a>
-          </article>
-          <article class="clic-hub-card" data-search="visitas institucionales empresas instituciones archivo repositorio">
-            <span class="eyebrow">Archivo de actividades</span><h3>Visitas institucionales</h3>
-            <p>Conoce nuestra línea de vinculación con empresas e instituciones. Los informes y fotografías se incorporarán cuando estén autorizados.</p><a href="mailto:estudiantesclic@outlook.com?subject=Visitas%20institucionales">Solicitar información →</a>
-          </article>
-          <article class="clic-hub-card" data-search="women in business conversatorios actividades comunidad">
-            <span class="eyebrow">Comunidad</span><h3>Women in Business</h3>
-            <p>Conversaciones y encuentros para conectar estudiantes con experiencias profesionales.</p><a href="mailto:estudiantesclic@outlook.com?subject=Women%20in%20Business">Conocer la iniciativa →</a>
-          </article>
-          <article class="clic-hub-card" data-search="noticias actualidad libre competencia mercado noticias novedades">
-            <span class="eyebrow">Actualidad</span><h3>Noticias y novedades</h3>
-            <p>Revisa nuestras publicaciones recientes y sigue la actualidad de la libre competencia.</p><a href="#novedades">Ver novedades →</a>
-          </article>
-          <article class="clic-hub-card" data-search="calendario agenda próximos eventos fechas actividades">
-            <span class="eyebrow">Agenda</span><h3>Calendario de actividades</h3>
-            <p>Las próximas fechas confirmadas aparecerán aquí. Por ahora, consulta los anuncios oficiales.</p><a href="https://www.instagram.com/clic.cl" target="_blank" rel="noopener noreferrer">Ver anuncios →</a>
-          </article>
-          <article class="clic-hub-card" data-search="inscripciones postulaciones contacto participar unete">
-            <span class="eyebrow">Participa</span><h3>Inscripciones y postulaciones</h3>
-            <p>¿Quieres sumarte o participar en una actividad? Escríbenos para recibir el enlace vigente.</p><a href="mailto:estudiantesclic@outlook.com?subject=Postulaciones%20e%20inscripciones">Contactar a CLIC →</a>
-          </article>
-        </div>
-        <div class="clic-hub-extras">
-          <div class="clic-hub-feature" id="archivo">
-            <p class="eyebrow">Archivo de actividades</p><h3>Experiencias que dejan huella</h3>
-            <p>Registro de actividades realizadas, con acceso a las publicaciones y fotografías originales de nuestras redes.</p>
-            <div class="clic-hub-links">
-              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Market Stress Test II · 16 oct. 2026</strong><span>Simulación de crisis corporativa · Ver publicación y fotografías en LinkedIn ↗</span></a>
-              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Visita a SQM · 4 sept. 2026</strong><span>Encuentro con profesionales de la industria minera · Ver fotografías ↗</span></a>
-              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Women in Business · Segunda edición</strong><span>Conversación con Vjera Razmilić · Ver fotografías ↗</span></a>
-              <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer"><strong>Galería de CLiC en Instagram</strong><span>Fotografías y publicaciones oficiales ↗</span></a>
-            </div>
-          </div>
-          <div class="clic-hub-feature" id="informes">
-            <p class="eyebrow">Publicaciones</p><h3>Biblioteca de informes</h3>
-            <p>Accede a los documentos originales difundidos por CLiC.</p>
-            <div class="clic-hub-links">
-              <a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer"><strong>Primer informe CLiC</strong><span>Consultar documento ↗</span></a>
-              <a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer"><strong>Segundo informe CLiC</strong><span>Consultar documento ↗</span></a>
-            </div>
-          </div>
-          <div class="clic-hub-feature" id="agenda">
-            <p class="eyebrow">Agenda</p><h3>Calendario CLiC</h3>
-            <div class="clic-calendar-head"><button type="button" id="clic-cal-prev" aria-label="Mes anterior">‹</button><strong id="clic-cal-title"></strong><button type="button" id="clic-cal-next" aria-label="Mes siguiente">›</button></div>
-            <div id="clic-cal-grid" class="clic-calendar-grid" aria-label="Calendario mensual"></div>
-            <p id="clic-cal-detail" aria-live="polite">Selecciona una fecha destacada para ver la actividad.</p>
-            <p class="clic-cal-note">Se muestran fechas verificadas de actividades anteriores. Las nuevas fechas se anunciarán por nuestros canales oficiales.</p>
-            <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Consultar próximos anuncios en Instagram ↗</a>
-          </div>
-        </div>
+        <div class="section__head"><p class="eyebrow">Agenda</p><h2 class="section__title">Calendario de actividades</h2><p class="lede">Consulta la semana y revisa las actividades de CLiC. Las fechas pasadas se conservan como registro.</p></div>
+        <div class="clic-week-nav"><button type="button" id="clic-week-prev" aria-label="Semana anterior">‹</button><strong id="clic-week-title"></strong><button type="button" id="clic-week-next" aria-label="Semana siguiente">›</button><button type="button" id="clic-week-today">Esta semana</button></div>
+        <div id="clic-week" class="clic-week" aria-label="Agenda semanal"></div>
+        <p class="clic-agenda-foot">Las actividades futuras solo se incorporan cuando su fecha está confirmada. <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Revisa las convocatorias en Instagram</a>.</p>
       </div>
     </section>
+    <div class="clic-search-overlay" id="clic-site-search" hidden>
+      <div class="wrap clic-search-inner">
+        <label for="clic-global-input">Buscar en CLiC</label>
+        <div class="clic-search-field"><input id="clic-global-input" type="search" placeholder="Buscar secciones, iniciativas, actividades…" autocomplete="off"><button type="button" id="clic-search-close" aria-label="Cerrar buscador">✕</button></div>
+        <div id="clic-global-results" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="clic-modal-backdrop" id="clic-modal" hidden>
+      <section class="clic-modal" role="dialog" aria-modal="true" aria-labelledby="clic-modal-title">
+        <div class="clic-modal-top"><h2 id="clic-modal-title"></h2><button type="button" id="clic-modal-close" aria-label="Cerrar ventana">✕</button></div>
+        <div id="clic-modal-content"></div>
+      </section>
+    </div>
+    <template id="clic-archivo-content">
+      <p>Registro de nuestras actividades, con acceso a fotografías y publicaciones originales.</p>
+      <div class="clic-archive-grid">
+        <article><h3>Market Stress Test</h3><p>4 de junio de 2026 · Simulación corporativa interdisciplinaria.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver publicación y fotografías en LinkedIn</a></article>
+        <article><h3>Workshop en Mercado Libre</h3><p>Trabajo colaborativo sobre libre competencia, IA y desafíos corporativos.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
+        <article><h3>Visita a Global66</h3><p>Encuentro con profesionales para conocer la aplicación de inteligencia artificial.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
+        <article><h3>Women in Business</h3><p>Conversación sobre participación femenina en el derecho y el mundo corporativo.</p><a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer">Ver fotografías en LinkedIn</a></article>
+        <article><h3>Galería en Instagram</h3><p>Fotografías de las actividades compartidas por CLiC.</p><a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Abrir Instagram de CLiC</a></article>
+      </div>
+    </template>
+    <template id="clic-informes-content">
+      <p>Biblioteca de publicaciones de CLiC.</p>
+      <div class="clic-archive-grid">
+        <article><h3>Primer informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
+        <article><h3>Segundo informe CLiC</h3><a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer">Abrir informe</a></article>
+      </div>
+    </template>
     <style>
-      #explora{background:#f6fafb}#explora .clic-hub-search{margin:1.5rem 0 2rem;max-width:700px}
-      #explora input{display:block;width:100%;padding:1rem 1.15rem;margin-top:.65rem;border:1px solid #a6c9d5;border-radius:10px;background:white;color:#1c1c1c;font:inherit}
-      #explora input:focus-visible{outline:3px solid #2596be;outline-offset:3px}
-      #explora .clic-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-      #explora .clic-hub-card{padding:1.6rem;background:#fff;border:1px solid #d9e7eb;border-radius:12px;display:flex;flex-direction:column;gap:.75rem;box-shadow:0 3px 15px #163b4610;transition:transform .2s,border-color .2s}
-      #explora .clic-hub-card:hover{transform:translateY(-3px);border-color:#2596be}
-      #explora .clic-hub-card h3{font-size:1.35rem;line-height:1.3;margin:0;color:#1c1c1c}
-      #explora .clic-hub-card p{margin:0;line-height:1.65;flex:1}
-      #explora .clic-hub-card a{color:#196580;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-      #explora .clic-hub-card[hidden]{display:none}
-      #explora .clic-hub-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
-      #explora .clic-hub-feature{background:#fff;border:1px solid #d9e7eb;border-radius:12px;padding:1.5rem;min-width:0}
-      #explora .clic-hub-feature h3{font-size:1.45rem;margin:.5rem 0}
-      #explora .clic-hub-links{display:grid;gap:.65rem;margin-top:1rem}
-      #explora .clic-hub-links a{display:flex;flex-direction:column;gap:.3rem;padding:.85rem;border:1px solid #d9e7eb;border-radius:8px;color:#196580;text-decoration:none}
-      #explora .clic-hub-links a:hover{border-color:#2596be;background:#f6fafb}
-      #explora .clic-hub-links span{font-size:.88rem;color:#404b50}
-      #explora .clic-calendar-head{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}
-      #explora .clic-calendar-head button{border:1px solid #a6c9d5;background:#fff;border-radius:7px;font:inherit;font-size:1.4rem;width:2.5rem;height:2.5rem;cursor:pointer}
-      #explora .clic-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
-      #explora .clic-calendar-grid>*{padding:.45rem .05rem;font-size:.82rem;min-width:0}
-      #explora .clic-calendar-grid button{border:0;background:#e2f3f9;color:#12526b;border-radius:6px;font-weight:700;cursor:pointer}
-      #explora .clic-calendar-grid .clic-day-today{outline:2px solid #2596be;outline-offset:-2px}
-      #explora .clic-cal-note{font-size:.88rem;color:#4b555a}
-      @media(max-width:900px){#explora .clic-hub-extras{grid-template-columns:1fr}#explora .clic-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      @media(max-width:600px){#explora .clic-hub-grid{grid-template-columns:1fr}#explora .clic-hub-card{padding:1.25rem}}
-      @media(prefers-reduced-motion:reduce){#explora .clic-hub-card{transition:none}}
+      .eyebrow::before,.news-card__more{display:none!important}
+      .clic-search-trigger,.clic-nav-panel{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:.6rem .4rem}
+      .clic-search-trigger{display:inline-flex;align-items:center}
+      .clic-agenda{background:#f6fafb}
+      .clic-week-nav{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1.4rem 0}
+      .clic-week-nav strong{margin-right:auto;text-transform:capitalize}
+      .clic-week-nav button,.clic-modal-top button,.clic-search-field button{border:1px solid #a6c9d5;border-radius:8px;background:#fff;color:#196580;padding:.5rem .8rem;cursor:pointer;font:inherit}
+      .clic-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.5rem}
+      .clic-week-day{background:#fff;border:1px solid #d9e7eb;border-radius:10px;min-height:155px;padding:1rem .65rem;min-width:0}
+      .clic-week-day time{display:block;font-size:.88rem;font-weight:700}
+      .clic-week-day small{display:block;color:#5c5c5c;margin-top:.35rem}
+      .clic-week-event{display:block;margin-top:.7rem;padding:.55rem;background:#e2f3f9;border-left:3px solid #2596be;font-size:.85rem;line-height:1.45}
+      .clic-week-day.is-today{border-color:#2596be}
+      .clic-agenda-foot{margin-top:1rem;color:#555}
+      .clic-agenda a,.clic-modal a{color:#196580;text-decoration:underline;text-underline-offset:3px}
+      .clic-search-overlay{position:fixed;z-index:150;top:75px;left:0;right:0;background:white;border-bottom:1px solid #d9e7eb;box-shadow:0 12px 20px #1c1c1c20;padding:1.5rem 0}
+      .clic-search-overlay[hidden],.clic-modal-backdrop[hidden]{display:none}
+      .clic-search-inner label{display:block;font-weight:700;margin-bottom:.6rem}
+      .clic-search-field{display:flex;gap:.5rem}
+      .clic-search-field input{width:100%;padding:.8rem;border:1px solid #a6c9d5;border-radius:8px;font:inherit}
+      #clic-global-results{display:grid;gap:.35rem;margin-top:1rem}
+      #clic-global-results a{padding:.5rem;color:#196580}
+      .clic-modal-backdrop{position:fixed;inset:0;z-index:200;background:#101b20a8;display:flex;align-items:center;justify-content:center;padding:1rem}
+      .clic-modal{background:#fff;border-radius:14px;width:min(880px,100%);max-height:85vh;overflow:auto;padding:1.5rem;box-shadow:0 20px 60px #0003}
+      .clic-modal-top{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+      .clic-modal-top h2{margin:0;font-size:1.7rem}
+      .clic-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+      .clic-archive-grid article{padding:1.25rem;border:1px solid #d9e7eb;border-radius:10px}
+      .clic-archive-grid h3{margin:0 0 .5rem;font-size:1.15rem}
+      @media(max-width:900px){.clic-week{grid-template-columns:repeat(4,minmax(0,1fr))}}
+      @media(max-width:600px){.clic-week{grid-template-columns:repeat(2,minmax(0,1fr))}.clic-week-day{min-height:110px}.clic-archive-grid{grid-template-columns:1fr}.clic-search-overlay{top:60px}}
     </style>
     <script>
       document.addEventListener('DOMContentLoaded',function(){
-        const input=document.getElementById('clic-search'),cards=[...document.querySelectorAll('#clic-hub-grid .clic-hub-card')],status=document.getElementById('clic-search-status');
-        const normalize=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
-        const dates={'2026-10-16':'Market Stress Test II · Campus San Joaquín UC','2026-09-04':'Visita institucional a SQM','2026-06-04':'Market Stress Test'};
-        let cursor=new Date();cursor.setDate(1);
-        const title=document.getElementById('clic-cal-title'),grid=document.getElementById('clic-cal-grid'),detail=document.getElementById('clic-cal-detail');
-        function drawCalendar(){
-          const year=cursor.getFullYear(),month=cursor.getMonth(),first=(new Date(year,month,1).getDay()+6)%7,last=new Date(year,month+1,0).getDate();
-          title.textContent=cursor.toLocaleDateString('es-CL',{month:'long',year:'numeric'});grid.replaceChildren();
-          ['L','M','M','J','V','S','D'].forEach(d=>{const el=document.createElement('strong');el.textContent=d;grid.append(el)});
-          for(let i=0;i<first;i++)grid.append(document.createElement('span'));
-          for(let day=1;day<=last;day++){
-            const date=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),event=dates[date];
-            const el=document.createElement(event?'button':'span');el.textContent=day;
-            if(event){el.type='button';el.title=event;el.setAttribute('aria-label',day+': '+event);el.addEventListener('click',()=>{detail.textContent=event+' · '+new Date(year,month,day).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})})}
-            if(date===new Date().toLocaleDateString('en-CA'))el.classList.add('clic-day-today');
-            grid.append(el);
+        const events=[
+          {date:'2026-06-04',title:'Market Stress Test'},
+          {date:'2026-10-16',title:'Market Stress Test II · San Joaquín'}
+        ];
+        const week=document.getElementById('clic-week'),weekTitle=document.getElementById('clic-week-title');
+        let start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);
+        const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+        function renderWeek(){
+          week.replaceChildren();const end=new Date(start);end.setDate(end.getDate()+6);
+          weekTitle.textContent=start.toLocaleDateString('es-CL',{day:'numeric',month:'short'})+' – '+end.toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
+          for(let i=0;i<7;i++){const day=new Date(start);day.setDate(start.getDate()+i);
+            const cell=document.createElement('div');cell.className='clic-week-day';if(iso(day)===iso(new Date()))cell.classList.add('is-today');
+            const time=document.createElement('time');time.dateTime=iso(day);time.textContent=day.toLocaleDateString('es-CL',{weekday:'short',day:'numeric'});cell.append(time);
+            const found=events.filter(e=>e.date===iso(day));if(found.length){found.forEach(e=>{const label=document.createElement('span');label.className='clic-week-event';label.textContent=e.title;cell.append(label)})}
+            else{const empty=document.createElement('small');empty.textContent='Sin actividades confirmadas';cell.append(empty)}week.append(cell);
           }
         }
-        document.getElementById('clic-cal-prev').addEventListener('click',()=>{cursor.setMonth(cursor.getMonth()-1);drawCalendar()});
-        document.getElementById('clic-cal-next').addEventListener('click',()=>{cursor.setMonth(cursor.getMonth()+1);drawCalendar()});
-        drawCalendar();
-        input.addEventListener('input',function(){
-          const q=normalize(input.value.trim());let shown=0;
-          cards.forEach(card=>{const match=normalize(card.textContent+' '+card.dataset.search).includes(q);card.hidden=!match;if(match)shown++});
-          status.textContent=q?(shown?shown+' resultado(s) encontrados.':'No encontramos coincidencias. Prueba con otra palabra.'):'';
+        document.getElementById('clic-week-prev').addEventListener('click',()=>{start.setDate(start.getDate()-7);renderWeek()});
+        document.getElementById('clic-week-next').addEventListener('click',()=>{start.setDate(start.getDate()+7);renderWeek()});
+        document.getElementById('clic-week-today').addEventListener('click',()=>{start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);renderWeek()});
+        renderWeek();
+        const overlay=document.getElementById('clic-site-search'),search=document.getElementById('clic-global-input'),results=document.getElementById('clic-global-results'),trigger=document.getElementById('clic-search-open');
+        const sections=[['Inicio','#main'],['Quiénes somos','#proposito'],['Pilares','#pilares'],['Qué hacemos','#hacemos'],['Novedades','#novedades'],['Calendario de actividades','#agenda'],['Equipo','equipo.html'],['Postulaciones','#unete'],['Archivo de actividades','archivo'],['Biblioteca de informes','informes']];
+        function closeSearch(){overlay.hidden=true;trigger.setAttribute('aria-expanded','false')}
+        trigger.addEventListener('click',()=>{overlay.hidden=!overlay.hidden;trigger.setAttribute('aria-expanded',String(!overlay.hidden));if(!overlay.hidden)search.focus()});
+        document.getElementById('clic-search-close').addEventListener('click',closeSearch);
+        search.addEventListener('input',()=>{results.replaceChildren();const q=search.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();if(!q)return;
+          sections.filter(x=>x[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)).forEach(([label,href])=>{
+            const a=document.createElement('a');a.href=href.startsWith('#')||href.endsWith('.html')?href:'#';a.textContent=label;a.addEventListener('click',e=>{if(href==='archivo'||href==='informes'){e.preventDefault();openPanel(href)}closeSearch()});results.append(a)});
+          if(!results.children.length)results.textContent='No se encontraron resultados.';
         });
+        const modal=document.getElementById('clic-modal'),modalContent=document.getElementById('clic-modal-content'),modalTitle=document.getElementById('clic-modal-title');
+        let previousFocus=null;
+        function openPanel(kind){previousFocus=document.activeElement;modalTitle.textContent=kind==='archivo'?'Archivo de actividades':'Biblioteca de informes';modalContent.replaceChildren(document.getElementById('clic-'+kind+'-content').content.cloneNode(true));modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('clic-modal-close').focus()}
+        function closePanel(){modal.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
+        document.querySelectorAll('.clic-nav-panel').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.target)));
+        document.getElementById('clic-modal-close').addEventListener('click',closePanel);
+        modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)closePanel();else closeSearch()}});
       });
     </script>
 
@@ -571,6 +513,7 @@
             <li><a href="index.html#proposito">Quiénes somos</a></li>
             <li><a href="index.html#pilares">Pilares</a></li>
             <li><a href="index.html#novedades">Novedades</a></li>
+            <li><a href="index.html#agenda">Agenda</a></li>
             <li><a href="equipo.html">Equipo</a></li>
           </ul>
         </div>
