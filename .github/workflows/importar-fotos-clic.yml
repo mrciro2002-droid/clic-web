@@ -1,0 +1,44 @@
+name: Importar fotos CLiC
+on:
+  push:
+    paths:
+      - '.github/workflows/importar-fotos-clic.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Descargar y optimizar las 11 fotografías
+        shell: bash
+        run: |
+          mkdir -p assets/img
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:200/quality:75/uri:ifs%3A%2F%2FM%2Fe8cd3b23-710f-4c4f-a562-8c9afc1f6bcf/watermark:F/width:149?csig=AAAAAAAAAAAAAAAAAAAAAITYUMT0WC8QbM6rYGIOFRAcZcmslU7UMhcY3ALm7om4&exp=1797994310&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAG06AuhYRLHtvz8vRr0z-MNS1N75uz2Ix4GPgaf3FSJC&signer=media-rpc&token=AAIAAU0AJGU4Y2QzYjIzLTcxMGYtNGM0Zi1hNTYyLThjOWFmYzFmNmJjZgAAAAABoqDP6XCRqkAmOlq1OUKxMqzBvs4rZN6iG9f7xGtJ4wC3wALK7w&x-canva-quality=thumbnail' -o 'assets/img/women-in-business-encuentro.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:200/quality:75/uri:ifs%3A%2F%2FM%2F7d4b3a5a-f4ef-49d3-b63e-0241ae769c91/watermark:F/width:149?csig=AAAAAAAAAAAAAAAAAAAAADxmifodJ6lzcHyr1ZCr_3E-jT10Lb6lhLz_6dooAT9Z&exp=1797991832&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAAViXBkrdHPHsEQelR6du-5ROSkcBVyRgRLLZQnQlDCG&signer=media-rpc&token=AAIAAU0AJDdkNGIzYTVhLWY0ZWYtNDlkMy1iNjNlLTAyNDFhZTc2OWM5MQAAAAABoqCqGcCKgjLo7muJVzPDr8bmVNomRjlLYqvsnLw7OHZ06BTpFQ&x-canva-quality=thumbnail' -o 'assets/img/women-in-business-teck-grupo.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:150/quality:75/uri:ifs%3A%2F%2FM%2F3d760ae7-f947-4bf0-9623-2ed47bd8e0f0/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAH7MZH80LodxPAv4-a2HIHFxJi9qX6Uby359s65MMTzX&exp=1797991693&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAKDn4q74Jnb1Pz-Y2ZmJdGNcOgcCq6h5hzdA8Y5piHwr&signer=media-rpc&token=AAIAAU0AJDNkNzYwYWU3LWY5NDctNGJmMC05NjIzLTJlZDQ3YmQ4ZTBmMAAAAAABoqCn-sg0iB_k7TPV6PeAuHmgTX_rf-j2LrD7vTc5RojHjrfHvg&x-canva-quality=thumbnail' -o 'assets/img/women-in-business-fca-ossa.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:150/quality:75/uri:ifs%3A%2F%2FM%2Fe7013574-5205-4c73-be73-86ca9fc7d7d0/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAHlrEWw4RLgSgmsM9ZAW25LYn-tMVTX5myEFzgRTPYeN&exp=1797992290&nc=T&osig=AAAAAAAAAAAAAAAAAAAAANrwBpM7ie04yDNb6aUtlhWRNhVJs5HPW-WVYFVOFmxA&signer=media-rpc&token=AAIAAU0AJGU3MDEzNTc0LTUyMDUtNGM3My1iZTczLTg2Y2E5ZmM3ZDdkMAAAAAABoqCxFtD46sFi3PxoMUtKO5Llpj_MAvaCXKI80-z0yzvqRR2_nQ&x-canva-quality=thumbnail' -o 'assets/img/frutas-de-chile-grupo.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:117/quality:75/uri:ifs%3A%2F%2FM%2F1a4254c1-5c3f-43ce-975d-b7d1b878a467/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAABh6ABO9-ltz0FCQj29M-wCFKwYcdcAR8-Wkny6GV7yF&exp=1797991845&nc=T&osig=AAAAAAAAAAAAAAAAAAAAABldSj4ssIUTQ-MRMuL-lZEz0kT_RRjwSgVMmFSdAcot&signer=media-rpc&token=AAIAAU0AJDFhNDI1NGMxLTVjM2YtNDNjZS05NzVkLWI3ZDFiODc4YTQ2NwAAAAABoqCqTIguBP4S4Q9q2JOdEEUdw_HS4ynggZFbwdi6Gy10DPHI3g&x-canva-quality=thumbnail' -o 'assets/img/frutas-de-chile-reunion.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:105/quality:75/uri:ifs%3A%2F%2FM%2F645077de-0db6-4a18-9191-f29b183b6ccc/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAFgKwThzowcttGmxxPF0p5uGbOUpBoQfWhGyq0lWz05d&exp=1797992402&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAPhrCykk1sUKYEIGAzqA-nlQdUayOMkpmelKQ85NGZIZ&signer=media-rpc&token=AAIAAU0AJDY0NTA3N2RlLTBkYjYtNGExOC05MTkxLWYyOWIxODNiNmNjYwAAAAABoqCyzFCO1C-IkkLg1293pTrl4s42FCDccfLM64deFISi8yqHIQ&x-canva-quality=thumbnail' -o 'assets/img/equipo-primer-mst.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:200/quality:75/uri:ifs%3A%2F%2FM%2Fabdf3251-047c-4126-8a70-c2552ad4f2fd/watermark:F/width:141?csig=AAAAAAAAAAAAAAAAAAAAAOrXgaregwLVxRTei23D6YhOnltgGuN0OTJzf_iIm3V_&exp=1797991662&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAMTapLhfO26UB22C7eix5MhQ93_9ubJoR8Wkn_DZYj6C&signer=media-rpc&token=AAIAAU0AJGFiZGYzMjUxLTA0N2MtNDEyNi04YTcwLWMyNTUyYWQ0ZjJmZAAAAAABoqCngbBKI1vE-gOHqEVm6qYNQQy5KmTv3WhalJhInP9n4y3O2A&x-canva-quality=thumbnail' -o 'assets/img/javier-erices-primer-informe.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2Fb23fad43-7ee9-4708-b8a7-64e90e877d88/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAKxmaZhiHL8x1NOoZhYqzS7-cXglDqzWSG1hro-OQ1Q6&exp=1797991780&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAG7wLuE68zc5EL6xeMZb2x7jls7QorNla3RUtm2tQSS8&signer=media-rpc&token=AAIAAU0AJGIyM2ZhZDQzLTdlZTktNDcwOC1iOGE3LTY0ZTkwZTg3N2Q4OAAAAAABoqCpTqBX0ooOrYHwVaDepv8miGTXTCsvQ-L9ZG7CxQVQKjKVOw&x-canva-quality=thumbnail' -o 'assets/img/cesco-week-actividad.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:200/quality:75/uri:ifs%3A%2F%2FM%2F40c4cb5c-4ecd-4fbe-b9b7-41ae3a46cf14/watermark:F/width:150?csig=AAAAAAAAAAAAAAAAAAAAAEM7y79dd5D2h_p2zPCWXKM-_st396_107pBAkctBe_K&exp=1797994290&nc=T&osig=AAAAAAAAAAAAAAAAAAAAALj57shaag49K4hxEArSi-zL08fAsNCFRjt-zMvkN0ab&signer=media-rpc&token=AAIAAU0AJDQwYzRjYjVjLTRlY2QtNGZiZS1iOWI3LTQxYWUzYTQ2Y2YxNAAAAAABoqDPm1AtoH3yOqP748JMpWgKvnZexzp7Jb_2RFsYl8XK4VPyzg&x-canva-quality=thumbnail' -o 'assets/img/cesco-week-encuentro.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:150/quality:75/uri:ifs%3A%2F%2FM%2Ffec80693-5ab6-4d24-8aac-576aaf085edc/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAOszgPVwiwKsyqD50TaNQpi201vFx5FooNcuAI-t-4IN&exp=1797991446&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAG_-qXcPcab0FM-wovbzm7mjZBIKnnyfllVs1_QEOXvF&signer=media-rpc&token=AAIAAU0AJGZlYzgwNjkzLTVhYjYtNGQyNC04YWFjLTU3NmFhZjA4NWVkYwAAAAABoqCkNfBv4VdYIZ2zyA9mwLNjxwwswm_ubHhAQXWIUg8S84jgKg&x-canva-quality=thumbnail' -o 'assets/img/meli-visita-grupo.webp.jpg'
+          curl --fail --location --retry 3 --silent --show-error 'https://media.canva.com/v2/image-resize/format:JPG/height:150/quality:75/uri:ifs%3A%2F%2FM%2F1119f6bd-7fef-408f-819c-06c5d76aee13/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAKVFNcvE8JLz_DR_o4Qao52-Ru3e-5ZlPUrsCfigsKIN&exp=1797992469&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAOWM9ay6Nced6NO3iDvPHdDi0LvUk-azavoPhsMCddVh&signer=media-rpc&token=AAIAAU0AJDExMTlmNmJkLTdmZWYtNDA4Zi04MTljLTA2YzVkNzZhZWUxMwAAAAABoqCz0gh_eCVZGzsLGWsZCAyvnw6ovfW6hx75tE2CcgWHaeglwA&x-canva-quality=thumbnail' -o 'assets/img/meli-workshop.webp.jpg'
+          python3 -m pip -q install pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for f in Path('assets/img').glob('*.webp.jpg'):
+           im=Image.open(f).convert('RGB');im.save(f.with_suffix(''),'WEBP',quality=83);f.unlink()
+          PY
+          
+      - name: Publicar imágenes en rama principal
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img
+          git diff --cached --quiet || (git commit -m "Publicar 11 fotografías nuevas de actividades CLiC" && git push)
