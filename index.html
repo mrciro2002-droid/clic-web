@@ -408,6 +408,34 @@
             <p>¿Quieres sumarte o participar en una actividad? Escríbenos para recibir el enlace vigente.</p><a href="mailto:estudiantesclic@outlook.com?subject=Postulaciones%20e%20inscripciones">Contactar a CLIC →</a>
           </article>
         </div>
+        <div class="clic-hub-extras">
+          <div class="clic-hub-feature" id="archivo">
+            <p class="eyebrow">Archivo de actividades</p><h3>Experiencias que dejan huella</h3>
+            <p>Registro de actividades realizadas, con acceso a las publicaciones y fotografías originales de nuestras redes.</p>
+            <div class="clic-hub-links">
+              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Market Stress Test II · 16 oct. 2026</strong><span>Simulación de crisis corporativa · Ver publicación y fotografías en LinkedIn ↗</span></a>
+              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Visita a SQM · 4 sept. 2026</strong><span>Encuentro con profesionales de la industria minera · Ver fotografías ↗</span></a>
+              <a href="https://www.linkedin.com/company/estudiantesclic/" target="_blank" rel="noopener noreferrer"><strong>Women in Business · Segunda edición</strong><span>Conversación con Vjera Razmilić · Ver fotografías ↗</span></a>
+              <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer"><strong>Galería de CLiC en Instagram</strong><span>Fotografías y publicaciones oficiales ↗</span></a>
+            </div>
+          </div>
+          <div class="clic-hub-feature" id="informes">
+            <p class="eyebrow">Publicaciones</p><h3>Biblioteca de informes</h3>
+            <p>Accede a los documentos originales difundidos por CLiC.</p>
+            <div class="clic-hub-links">
+              <a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA" target="_blank" rel="noopener noreferrer"><strong>Primer informe CLiC</strong><span>Consultar documento ↗</span></a>
+              <a href="https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ" target="_blank" rel="noopener noreferrer"><strong>Segundo informe CLiC</strong><span>Consultar documento ↗</span></a>
+            </div>
+          </div>
+          <div class="clic-hub-feature" id="agenda">
+            <p class="eyebrow">Agenda</p><h3>Calendario CLiC</h3>
+            <div class="clic-calendar-head"><button type="button" id="clic-cal-prev" aria-label="Mes anterior">‹</button><strong id="clic-cal-title"></strong><button type="button" id="clic-cal-next" aria-label="Mes siguiente">›</button></div>
+            <div id="clic-cal-grid" class="clic-calendar-grid" aria-label="Calendario mensual"></div>
+            <p id="clic-cal-detail" aria-live="polite">Selecciona una fecha destacada para ver la actividad.</p>
+            <p class="clic-cal-note">Se muestran fechas verificadas de actividades anteriores. Las nuevas fechas se anunciarán por nuestros canales oficiales.</p>
+            <a href="https://www.instagram.com/clic.cl/" target="_blank" rel="noopener noreferrer">Consultar próximos anuncios en Instagram ↗</a>
+          </div>
+        </div>
       </div>
     </section>
     <style>
@@ -421,7 +449,21 @@
       #explora .clic-hub-card p{margin:0;line-height:1.65;flex:1}
       #explora .clic-hub-card a{color:#196580;font-weight:700;text-decoration:underline;text-underline-offset:4px}
       #explora .clic-hub-card[hidden]{display:none}
-      @media(max-width:900px){#explora .clic-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      #explora .clic-hub-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+      #explora .clic-hub-feature{background:#fff;border:1px solid #d9e7eb;border-radius:12px;padding:1.5rem;min-width:0}
+      #explora .clic-hub-feature h3{font-size:1.45rem;margin:.5rem 0}
+      #explora .clic-hub-links{display:grid;gap:.65rem;margin-top:1rem}
+      #explora .clic-hub-links a{display:flex;flex-direction:column;gap:.3rem;padding:.85rem;border:1px solid #d9e7eb;border-radius:8px;color:#196580;text-decoration:none}
+      #explora .clic-hub-links a:hover{border-color:#2596be;background:#f6fafb}
+      #explora .clic-hub-links span{font-size:.88rem;color:#404b50}
+      #explora .clic-calendar-head{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}
+      #explora .clic-calendar-head button{border:1px solid #a6c9d5;background:#fff;border-radius:7px;font:inherit;font-size:1.4rem;width:2.5rem;height:2.5rem;cursor:pointer}
+      #explora .clic-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;text-align:center}
+      #explora .clic-calendar-grid>*{padding:.45rem .05rem;font-size:.82rem;min-width:0}
+      #explora .clic-calendar-grid button{border:0;background:#e2f3f9;color:#12526b;border-radius:6px;font-weight:700;cursor:pointer}
+      #explora .clic-calendar-grid .clic-day-today{outline:2px solid #2596be;outline-offset:-2px}
+      #explora .clic-cal-note{font-size:.88rem;color:#4b555a}
+      @media(max-width:900px){#explora .clic-hub-extras{grid-template-columns:1fr}#explora .clic-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
       @media(max-width:600px){#explora .clic-hub-grid{grid-template-columns:1fr}#explora .clic-hub-card{padding:1.25rem}}
       @media(prefers-reduced-motion:reduce){#explora .clic-hub-card{transition:none}}
     </style>
@@ -429,6 +471,25 @@
       document.addEventListener('DOMContentLoaded',function(){
         const input=document.getElementById('clic-search'),cards=[...document.querySelectorAll('#clic-hub-grid .clic-hub-card')],status=document.getElementById('clic-search-status');
         const normalize=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+        const dates={'2026-10-16':'Market Stress Test II · Campus San Joaquín UC','2026-09-04':'Visita institucional a SQM','2026-06-04':'Market Stress Test'};
+        let cursor=new Date();cursor.setDate(1);
+        const title=document.getElementById('clic-cal-title'),grid=document.getElementById('clic-cal-grid'),detail=document.getElementById('clic-cal-detail');
+        function drawCalendar(){
+          const year=cursor.getFullYear(),month=cursor.getMonth(),first=(new Date(year,month,1).getDay()+6)%7,last=new Date(year,month+1,0).getDate();
+          title.textContent=cursor.toLocaleDateString('es-CL',{month:'long',year:'numeric'});grid.replaceChildren();
+          ['L','M','M','J','V','S','D'].forEach(d=>{const el=document.createElement('strong');el.textContent=d;grid.append(el)});
+          for(let i=0;i<first;i++)grid.append(document.createElement('span'));
+          for(let day=1;day<=last;day++){
+            const date=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),event=dates[date];
+            const el=document.createElement(event?'button':'span');el.textContent=day;
+            if(event){el.type='button';el.title=event;el.setAttribute('aria-label',day+': '+event);el.addEventListener('click',()=>{detail.textContent=event+' · '+new Date(year,month,day).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'})})}
+            if(date===new Date().toLocaleDateString('en-CA'))el.classList.add('clic-day-today');
+            grid.append(el);
+          }
+        }
+        document.getElementById('clic-cal-prev').addEventListener('click',()=>{cursor.setMonth(cursor.getMonth()-1);drawCalendar()});
+        document.getElementById('clic-cal-next').addEventListener('click',()=>{cursor.setMonth(cursor.getMonth()+1);drawCalendar()});
+        drawCalendar();
         input.addEventListener('input',function(){
           const q=normalize(input.value.trim());let shown=0;
           cards.forEach(card=>{const match=normalize(card.textContent+' '+card.dataset.search).includes(q);card.hidden=!match;if(match)shown++});
@@ -450,13 +511,9 @@
         </div>
 
         <div class="cta-band__actions reveal reveal--soft">
-          <!--
-            TODO: reemplazar por el enlace PÚBLICO del formulario de Microsoft Forms
-            (el que empieza con https://forms.office.com/r/... o /Pages/ResponsePage.aspx).
-            El enlace actual del sitio antiguo apunta al editor del formulario.
-          -->
+          <!-- Formulario público de postulaciones enlazado desde el Linktree oficial de CLiC. -->
           <a class="btn btn--light"
-             href="https://forms.office.com/Pages/DesignPageV2.aspx?origin=NeoPortalPage&amp;subpage=design&amp;id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAAMAAZMEEIZUOTBMWVU0N0JQR01LRzNLSk1VRE0xN1lGVy4u&amp;analysis=false"
+             href="https://forms.office.com/r/mrDRMPLPDb"
              target="_blank" rel="noopener noreferrer">
             Completar formulario
           </a>
