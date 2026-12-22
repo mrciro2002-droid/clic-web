@@ -35,6 +35,51 @@
   <script>document.documentElement.classList.add("js");</script>
 
   <link rel="stylesheet" href="assets/css/styles.css" />
+<style>
+/* Navegación institucional: un solo sistema tipográfico y de espaciado */
+html{scroll-padding-top:95px}
+.clic-about{scroll-margin-top:95px}
+.clic-about__body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,3rem);max-width:1050px;line-height:1.8}
+@media(max-width:650px){.clic-about__body{grid-template-columns:1fr}}
+.site-header .site-header__inner{max-width:1440px;width:100%;padding-inline:clamp(1rem,3vw,2.75rem);gap:clamp(.8rem,2vw,2rem)}
+.site-header .nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.15rem,.45vw,.5rem);flex-wrap:nowrap;min-width:0}
+.site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel,.site-header .nav>.clic-team-search{
+  box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  margin:0;padding:.55rem clamp(.48rem,.65vw,.8rem);font-family:var(--font-body),sans-serif!important;
+  font-size:clamp(.78rem,.83vw,.9rem)!important;font-weight:500!important;line-height:1.35!important;
+  letter-spacing:0!important;text-transform:none!important;color:var(--ink);white-space:nowrap;
+  background:transparent;border:0;border-radius:8px;text-decoration:none;cursor:pointer
+}
+.site-header .nav>.clic-nav-panel:hover,.site-header .nav>.clic-team-search:hover{background:var(--blue-50);color:var(--accent-dark)}
+.site-header .nav>.clic-team-search{padding:.55rem .45rem;flex-shrink:0}
+.site-header .nav>.clic-team-search svg{width:19px;height:19px}
+.site-header .header__cta{font-family:var(--font-body),sans-serif;font-size:.84rem!important;line-height:1.2!important;
+  font-weight:600!important;padding:.75rem 1.2rem;border-radius:9px;min-height:42px;white-space:nowrap}
+.hero .clic-hero-clean{grid-template-columns:minmax(0,1fr)!important;max-width:1000px;margin-inline:auto}
+.hero .clic-hero-clean>div{max-width:920px}
+.hero .clic-hero-clean .hero__title{max-width:900px;text-wrap:balance}
+.hero .clic-hero-clean .hero__text{max-width:760px}
+@media(min-width:861px) and (max-width:1250px){
+  .site-header .header__cta{display:none}
+  .site-header .site-header__inner{gap:.6rem}
+  .site-header .nav{gap:0}
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel{font-size:.77rem!important;padding-inline:.4rem}
+}
+@media(max-width:860px){
+  .site-header .nav{display:none}
+  .site-header .nav.is-open,.site-header .nav.nav--open,.site-header .nav[aria-hidden="false"]{display:flex}
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel,.site-header .nav>.clic-team-search{
+    width:100%;min-height:46px;justify-content:flex-start;text-align:left;padding:.7rem 1rem;
+    font-size:1rem!important;white-space:normal
+  }
+  .site-header .header__cta{display:none}
+  .hero .clic-hero-clean{padding-block:clamp(2rem,6vw,4rem)}
+  .hero .clic-hero-clean .hero__title{font-size:clamp(2.6rem,10vw,4.5rem);overflow-wrap:break-word}
+}
+@media(min-width:861px) and (max-width:1080px){
+  .site-header .nav>a:not(.btn),.site-header .nav>.clic-nav-panel{font-size:.72rem!important;padding-inline:.3rem}
+}
+</style>
 </head>
 
 <body>
@@ -58,11 +103,13 @@
         <a href="index.html#proposito">Quiénes somos</a>
         <a href="index.html#pilares">Pilares</a>
         <a href="index.html#novedades">Novedades</a>
+        <a href="index.html#agenda">Agenda</a>
+        <a href="index.html#archivo">Archivo de actividades</a>
+        <a href="index.html#informes">Informes</a>
         <a href="equipo.html" aria-current="page">Equipo</a>
-        <a class="btn btn--accent" href="index.html#unete">Únete a CLIC</a>
-      </nav>
-
-      <a class="btn btn--accent header__cta" href="index.html#unete">Únete a CLIC</a>
+        <a href="index.html#buscar" class="clic-team-search" aria-label="Buscar en CLiC"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></a>
+        <a class="btn btn--accent" href="index.html#unete">Participa</a>
+      </nav>      <a class="btn btn--accent header__cta" href="index.html#unete">Participa</a>
     </div>
 
     <div class="scroll-progress" aria-hidden="true">
