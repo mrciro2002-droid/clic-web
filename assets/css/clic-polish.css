@@ -74,3 +74,16 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h,80px) + 20px)
  .clic-parallax-layer{transform:translate3d(0,var(--clic-parallax-y,0px),0);will-change:transform}
 }
 @media(prefers-reduced-motion:reduce){.clic-scroll-reveal,.clic-scroll-reveal.clic-scroll-ready{opacity:1!important;transform:none!important;transition:none!important}}
+
+/* Insignias editoriales uniformes y tipografía oficial CLiC */
+.clic-section-badge,.hero__badge{display:inline-flex!important;align-items:center;gap:.55rem;width:max-content;max-width:100%;border:1px solid #c6e1e8;border-radius:999px;background:#fff;padding:.4rem .95rem;color:#246a80;font-family:var(--font-body)!important;font-size:.88rem;font-weight:600;letter-spacing:.01em;line-height:1.4;text-transform:none;box-shadow:0 2px 8px #102b3610}
+.clic-section-badge:before{content:"";display:block;flex:none;width:8px;height:8px;border-radius:50%;background:#2596be;box-shadow:0 0 0 4px #dff1f6}
+.hero__badge .dot{width:8px;height:8px;box-shadow:0 0 0 4px #dff1f6}
+.clic-section-badge:before,.hero__badge .dot{animation:clic-dot-breathe 3.5s ease-in-out infinite}
+@keyframes clic-dot-breathe{50%{box-shadow:0 0 0 6px #dff1f6}}
+.section__head>.eyebrow,.section__head>.eyebrow:before,.section__head>.eyebrow:after{border:0!important}
+.section__head>.eyebrow:before,.section__head>.eyebrow:after{display:none!important;content:none!important}
+.section__head>.eyebrow{padding-left:0!important}
+body,button,input,textarea,select,.nav,.eyebrow,.clic-section-badge{font-family:var(--font-body)!important}
+h1,h2,h3,.hero__title,.section__title,.cta-band__title{font-family:var(--font-display)!important}
+@media(prefers-reduced-motion:reduce){.clic-section-badge:before,.hero__badge .dot{animation:none!important}}
