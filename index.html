@@ -81,6 +81,7 @@
         <a href="#proposito">Quiénes somos</a>
         <a href="#pilares">Pilares</a>
         <a href="#novedades">Novedades</a>
+        <a href="#explora">Explora CLIC</a>
         <a href="equipo.html">Equipo</a>
         <a class="btn btn--accent" href="#unete">Únete a CLIC</a>
       </nav>
@@ -367,6 +368,74 @@
         </div>
       </div>
     </section>
+
+    <!-- Hub de actividades y participación: fuera de las regiones generadas por Pages CMS -->
+    <section class="section" id="explora" aria-labelledby="explora-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Explora CLIC</p>
+          <h2 class="section__title" id="explora-title">Ideas, experiencias y oportunidades</h2>
+          <p class="lede">Encuentra nuestras iniciativas, actividades, agenda y formas de participar en un solo lugar.</p>
+        </div>
+        <div class="clic-hub-search">
+          <label for="clic-search"><strong>¿Qué estás buscando?</strong></label>
+          <input id="clic-search" type="search" placeholder="Buscar visitas, Forge, noticias, postulaciones…" autocomplete="off" aria-describedby="clic-search-status">
+          <p id="clic-search-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="clic-hub-grid" id="clic-hub-grid">
+          <article class="clic-hub-card" data-search="forge innovation lab innovación prototipado diseño servicios">
+            <span class="eyebrow">Iniciativas</span><h3>Forge · Innovation Lab</h3>
+            <p>Espacio de innovación y diseño colaborativo de productos y servicios.</p><a href="mailto:estudiantesclic@outlook.com?subject=Consulta%20Forge">Consultar por Forge →</a>
+          </article>
+          <article class="clic-hub-card" data-search="visitas institucionales empresas instituciones archivo repositorio">
+            <span class="eyebrow">Archivo de actividades</span><h3>Visitas institucionales</h3>
+            <p>Conoce nuestra línea de vinculación con empresas e instituciones. Los informes y fotografías se incorporarán cuando estén autorizados.</p><a href="mailto:estudiantesclic@outlook.com?subject=Visitas%20institucionales">Solicitar información →</a>
+          </article>
+          <article class="clic-hub-card" data-search="women in business conversatorios actividades comunidad">
+            <span class="eyebrow">Comunidad</span><h3>Women in Business</h3>
+            <p>Conversaciones y encuentros para conectar estudiantes con experiencias profesionales.</p><a href="mailto:estudiantesclic@outlook.com?subject=Women%20in%20Business">Conocer la iniciativa →</a>
+          </article>
+          <article class="clic-hub-card" data-search="noticias actualidad libre competencia mercado noticias novedades">
+            <span class="eyebrow">Actualidad</span><h3>Noticias y novedades</h3>
+            <p>Revisa nuestras publicaciones recientes y sigue la actualidad de la libre competencia.</p><a href="#novedades">Ver novedades →</a>
+          </article>
+          <article class="clic-hub-card" data-search="calendario agenda próximos eventos fechas actividades">
+            <span class="eyebrow">Agenda</span><h3>Calendario de actividades</h3>
+            <p>Las próximas fechas confirmadas aparecerán aquí. Por ahora, consulta los anuncios oficiales.</p><a href="https://www.instagram.com/clic.cl" target="_blank" rel="noopener noreferrer">Ver anuncios →</a>
+          </article>
+          <article class="clic-hub-card" data-search="inscripciones postulaciones contacto participar unete">
+            <span class="eyebrow">Participa</span><h3>Inscripciones y postulaciones</h3>
+            <p>¿Quieres sumarte o participar en una actividad? Escríbenos para recibir el enlace vigente.</p><a href="mailto:estudiantesclic@outlook.com?subject=Postulaciones%20e%20inscripciones">Contactar a CLIC →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <style>
+      #explora{background:#f6fafb}#explora .clic-hub-search{margin:1.5rem 0 2rem;max-width:700px}
+      #explora input{display:block;width:100%;padding:1rem 1.15rem;margin-top:.65rem;border:1px solid #a6c9d5;border-radius:10px;background:white;color:#1c1c1c;font:inherit}
+      #explora input:focus-visible{outline:3px solid #2596be;outline-offset:3px}
+      #explora .clic-hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+      #explora .clic-hub-card{padding:1.6rem;background:#fff;border:1px solid #d9e7eb;border-radius:12px;display:flex;flex-direction:column;gap:.75rem;box-shadow:0 3px 15px #163b4610;transition:transform .2s,border-color .2s}
+      #explora .clic-hub-card:hover{transform:translateY(-3px);border-color:#2596be}
+      #explora .clic-hub-card h3{font-size:1.35rem;line-height:1.3;margin:0;color:#1c1c1c}
+      #explora .clic-hub-card p{margin:0;line-height:1.65;flex:1}
+      #explora .clic-hub-card a{color:#196580;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+      #explora .clic-hub-card[hidden]{display:none}
+      @media(max-width:900px){#explora .clic-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+      @media(max-width:600px){#explora .clic-hub-grid{grid-template-columns:1fr}#explora .clic-hub-card{padding:1.25rem}}
+      @media(prefers-reduced-motion:reduce){#explora .clic-hub-card{transition:none}}
+    </style>
+    <script>
+      document.addEventListener('DOMContentLoaded',function(){
+        const input=document.getElementById('clic-search'),cards=[...document.querySelectorAll('#clic-hub-grid .clic-hub-card')],status=document.getElementById('clic-search-status');
+        const normalize=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
+        input.addEventListener('input',function(){
+          const q=normalize(input.value.trim());let shown=0;
+          cards.forEach(card=>{const match=normalize(card.textContent+' '+card.dataset.search).includes(q);card.hidden=!match;if(match)shown++});
+          status.textContent=q?(shown?shown+' resultado(s) encontrados.':'No encontramos coincidencias. Prueba con otra palabra.'):'';
+        });
+      });
+    </script>
 
     <!-- ===================== CTA ===================== -->
     <section class="cta-band" id="unete">
