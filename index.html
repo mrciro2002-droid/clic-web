@@ -389,6 +389,14 @@
         function openPanel(kind){previousFocus=document.activeElement;modalTitle.textContent=kind==='archivo'?'Archivo de actividades':'Biblioteca de informes';modalContent.replaceChildren(document.getElementById('clic-'+kind+'-content').content.cloneNode(true));modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('clic-modal-close').focus()}
         function closePanel(){modal.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
         document.querySelectorAll('.clic-nav-panel').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.target)));
+        // Permite abrir búsqueda, archivo e informes desde otras páginas del sitio.
+        function openHashDestination(){
+          const target=decodeURIComponent(location.hash.slice(1));
+          if(target==='archivo'||target==='informes')openPanel(target);
+          else if(target==='buscar'){overlay.hidden=false;trigger.setAttribute('aria-expanded','true');search.focus()}
+        }
+        window.addEventListener('hashchange',openHashDestination);
+        openHashDestination();
         document.getElementById('clic-modal-close').addEventListener('click',closePanel);
         modal.addEventListener('click',e=>{if(e.target===modal)closePanel()});
         document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!modal.hidden)closePanel();else closeSearch()}});
