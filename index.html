@@ -78,19 +78,16 @@
 
       <nav class="nav" id="primary-nav" aria-label="Navegación principal">
         <a href="index.html" aria-current="page">Inicio</a>
-        <a href="#proposito">Quiénes somos</a>
-        <a href="#pilares">Pilares</a>
-        <a href="#novedades">Novedades</a>
-        <a href="#agenda">Agenda</a>
-        
-        <button type="button" class="clic-nav-panel" data-target="archivo" aria-controls="clic-modal" aria-haspopup="dialog">Archivo de actividades</button>
-        <button type="button" class="clic-nav-panel" data-target="informes" aria-controls="clic-modal" aria-haspopup="dialog">Informes</button>
+        <a href="quienes-somos.html">Quiénes somos</a>
+        <a href="pilares.html">Pilares</a>
         <a href="equipo.html">Equipo</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="archivo.html">Archivo de actividades</a>
+        <a href="informes.html">Informes</a>
         <button type="button" class="clic-search-trigger" aria-label="Buscar en la página" aria-controls="clic-site-search" aria-expanded="false" id="clic-search-open"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg></button>
-        <a class="btn btn--accent" href="#unete">Participa</a>
-      </nav>
-
-      <a class="btn btn--accent header__cta" href="#unete">Participa</a>
+        <a class="btn btn--accent" href="participa.html">Participa</a>
+      </nav>      <a class="btn btn--accent header__cta" href="participa.html">Participa</a>
     </div>
 
     <div class="scroll-progress" aria-hidden="true">
@@ -375,13 +372,13 @@
         document.getElementById('clic-week-today').addEventListener('click',()=>{start=new Date();start.setHours(12,0,0,0);start.setDate(start.getDate()-(start.getDay()+6)%7);renderWeek()});
         renderWeek();
         const overlay=document.getElementById('clic-site-search'),search=document.getElementById('clic-global-input'),results=document.getElementById('clic-global-results'),trigger=document.getElementById('clic-search-open');
-        const sections=[['Inicio','#main'],['Quiénes somos','#proposito'],['Pilares','#pilares'],['Qué hacemos','#hacemos'],['Novedades','#novedades'],['Calendario de actividades','#agenda'],['Equipo','equipo.html'],['Postulaciones','#unete'],['Archivo de actividades','archivo'],['Biblioteca de informes','informes']];
+        const sections=[['Inicio','index.html'],['Quiénes somos','quienes-somos.html'],['Pilares','pilares.html'],['Equipo','equipo.html'],['Qué hacemos','index.html#hacemos'],['Novedades','novedades.html'],['Calendario de actividades','agenda.html'],['Postulaciones','participa.html'],['Archivo de actividades','archivo.html'],['Biblioteca de informes','informes.html']];
         function closeSearch(){overlay.hidden=true;trigger.setAttribute('aria-expanded','false')}
         trigger.addEventListener('click',()=>{overlay.hidden=!overlay.hidden;trigger.setAttribute('aria-expanded',String(!overlay.hidden));if(!overlay.hidden)search.focus()});
         document.getElementById('clic-search-close').addEventListener('click',closeSearch);
         search.addEventListener('input',()=>{results.replaceChildren();const q=search.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();if(!q)return;
           sections.filter(x=>x[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)).forEach(([label,href])=>{
-            const a=document.createElement('a');a.href=href.startsWith('#')||href.endsWith('.html')?href:'#';a.textContent=label;a.addEventListener('click',e=>{if(href==='archivo'||href==='informes'){e.preventDefault();openPanel(href)}closeSearch()});results.append(a)});
+            const a=document.createElement('a');a.href=href;a.textContent=label;a.addEventListener('click',closeSearch);results.append(a)});
           if(!results.children.length)results.textContent='No se encontraron resultados.';
         });
         const modal=document.getElementById('clic-modal'),modalContent=document.getElementById('clic-modal-content'),modalTitle=document.getElementById('clic-modal-title');
