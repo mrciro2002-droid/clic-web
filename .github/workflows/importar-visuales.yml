@@ -1,0 +1,23 @@
+name: Importar visuales CLiC
+on:
+  push:
+    paths: ['.github/workflows/importar-visuales.yml']
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guardar imágenes en el sitio
+        run: |
+          mkdir -p assets/img
+          curl -fLsS --retry 3 'https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2F0b29ac64-f659-4774-a125-633665213e2c/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAAB6rE4rexnrVEsoMUUUfAmmJYlkotx2tXvZpYfqUvpsu&exp=1797982757&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAMwRBXRbF1peZncSCcpQP8VdrdFwxs8QCqQkzvTYNfeC&signer=media-rpc&token=AAIAAU0AJDBiMjlhYzY0LWY2NTktNDc3NC1hMTI1LTYzMzY2NTIxM2UyYwAAAAABoqAfoIgBmZUeWDo9-KjF_zjdFL7FvkEuEOUhC11zZ-Fq4X_z8g&x-canva-quality=thumbnail' -o assets/img/clic-estudiantes.jpg
+          curl -fLsS --retry 3 'https://media.canva.com/v2/image-resize/format:JPG/height:133/quality:75/uri:ifs%3A%2F%2FM%2F10d23ddb-14ea-4213-8f69-76bd42bf727e/watermark:F/width:200?csig=AAAAAAAAAAAAAAAAAAAAANnZ5rQR3N5eIZEd5CWD_mVXU1QriXehtNtsBoVe7Nw7&exp=1797985908&nc=T&osig=AAAAAAAAAAAAAAAAAAAAAI8e28gGdTR_WABEKoyKxzRIj2nDzaUBYujNkm8R-0P6&signer=media-rpc&token=AAIAAU0AJDEwZDIzZGRiLTE0ZWEtNDIxMy04ZjY5LTc2YmQ0MmJmNzI3ZQAAAAABoqBPtSBAFtwzOt5iqxeqs8xk7ohJpM_mJQ4w_zgw1YuuemrVSw&x-canva-quality=thumbnail' -o assets/img/clic-estrategia.jpg
+          test -s assets/img/clic-estudiantes.jpg
+          test -s assets/img/clic-estrategia.jpg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/img/clic-estudiantes.jpg assets/img/clic-estrategia.jpg
+          git commit -m 'assets: incorporar collages editoriales aportados por CLiC'
+          git push
