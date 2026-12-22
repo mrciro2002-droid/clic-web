@@ -34,6 +34,7 @@ body{font-family:var(--font-body),Inter,system-ui,sans-serif}
 .clic-news-guide article{border-left:3px solid var(--clic-blue);padding:1rem 1.2rem;background:#fff;border-radius:0 10px 10px 0}
 .clic-news-guide h3{font:700 1.05rem var(--font-body),sans-serif;margin:0 0 .5rem}
 .clic-news-guide p{font-size:.94rem;line-height:1.6;margin:0}
+#pilares,
 .clic-agenda{background:linear-gradient(145deg,#f1f9fb,#fff 68%)!important}
 .clic-agenda .section__title{font-family:var(--font-display),Georgia,serif}
 .clic-week-nav{background:#fff;border:1px solid #d9e7eb;padding:.85rem 1rem;border-radius:14px;box-shadow:0 6px 24px #1c1c1c08}
