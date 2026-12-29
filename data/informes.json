@@ -1,0 +1,16 @@
+{
+  "informes": [
+    {
+      "titulo": "Análisis institucional, político y económico",
+      "periodo": "2014–2018",
+      "imagen": "assets/img/informe-01.webp",
+      "enlace": "https://1drv.ms/b/c/D08D6DE1CB8498B1/IQCWqx2WJI5TS4tLTsgj7ku_ASpZW6yNhkmOUfKPAj2NV3I?e=lYgGZA"
+    },
+    {
+      "titulo": "Análisis institucional, político y económico",
+      "periodo": "2018–2022",
+      "imagen": "assets/img/informe-02.webp",
+      "enlace": "https://1drv.ms/b/c/D08D6DE1CB8498B1/IQDPuApUuHgDR6cJNq00xWrDAVJ2P61dvEbi0TK1txoXRiY?e=FfIurQ"
+    }
+  ]
+}

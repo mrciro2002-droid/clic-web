@@ -1,351 +1,145 @@
-/**
- * CLIC — Cámara Universitaria de Libre Competencia
- *
- * Script principal. Sin dependencias, sin build.
- *
- * Hace seis cosas:
- *   1. Menú móvil accesible.
- *   2. Encabezado: sombra, compactado y barra de progreso de lectura.
- *   3. Revelado escalonado de secciones al entrar en pantalla.
- *   4. Contadores animados en las cifras del hero.
- *   5. Subrayado de la sección activa en la navegación.
- *   6. Parallax muy leve del halo del hero, y año dinámico en el pie.
- *
- * Principios que respeta todo lo de abajo:
- *   - `prefers-reduced-motion` desactiva cualquier movimiento, incluso si se
- *     activa con la página ya abierta.
- *   - Solo se tocan `transform` y `opacity`; nada de top/left/height.
- *   - El contenido visible es el estado por defecto (ver sección 12 del CSS).
- *   - Un único bucle de requestAnimationFrame atiende todo el scroll.
- */
-(function () {
-  "use strict";
-
-  var root = document.documentElement;
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var desktopQuery = window.matchMedia("(min-width: 861px)");
-
-  /** ¿La persona pidió menos movimiento? Se consulta en vivo, no se cachea. */
-  function reduced() {
-    return motionQuery.matches;
+(() => {
+  'use strict'
+  const $=(s,root=document)=>root.querySelector(s)
+  const all=(s,root=document)=>Array.from(root.querySelectorAll(s))
+  const clean=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+  const matches=(query,text)=>clean(query).split(' ').every(part=>clean(text).includes(part))
+  const index=window.clicIndex||[]
+  const dropdowns=all('header details')
+  function collapse(keep){
+    dropdowns.forEach(d=>{if(d!==keep)d.open=false})
   }
-
-  /* =======================================================================
-     1. Menú móvil
-     ======================================================================= */
-  var toggle = document.getElementById("nav-toggle");
-  var nav = document.getElementById("primary-nav");
-  var menuOpen = false;
-  // Solo Inicio tiene enlaces dentro de la página. Las páginas independientes
-  // conservan su aria-current y enlazan al recorrido completo de Inicio.
-  var sections = nav ? Array.from(nav.querySelectorAll('a[href^="#"]'), function (link) {
-    return { link: link, section: document.getElementById(link.hash.slice(1)) };
-  }).filter(function (item) { return item.section; }) : [];
-  var activeLink = null;
-
-  if (toggle && nav) {
-    var setOpen = function (open) {
-      menuOpen = open;
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-      nav.classList.toggle("is-open", open);
-    };
-
-    toggle.addEventListener("click", function () {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    // Cerrar al elegir un enlace
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a, .clic-search-trigger")) setOpen(false);
-    });
-
-    // Cerrar con Escape
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        toggle.focus();
+  document.addEventListener('click',e=>{
+    const current=e.target.closest('header details')
+    collapse(e.target.closest('a')?null:current)
+  })
+  document.addEventListener('focusin',e=>collapse(e.target.closest('header details')))
+  function visitHash(){
+    const target=document.getElementById(location.hash.slice(1))
+    if(!target){
+      const destination={'#archivo':'archivo.html','#informes':'informes.html','#directiva':'equipo.html#directiva',
+        '#inscripciones':'participa.html#inscripciones','#postulaciones':'participa.html#postulaciones',
+        '#contacto':'participa.html#contacto','#calendario':'agenda.html','#actividades':'archivo.html'}
+      if(destination[location.hash])location.replace(destination[location.hash])
+    }
+    if(target?.matches('.fold')){
+      target.open=true;target.scrollIntoView({block:'start'})
+    }
+    if(target?.closest('main')) {
+      target.setAttribute('tabindex','-1');target.focus({preventScroll:true})
+    }
+  }
+  window.addEventListener('hashchange',visitHash)
+  if(location.hash)visitHash()
+  const dialog=$('#search-dialog')
+  function openSearch(){
+    collapse()
+    if(!dialog?.showModal||!index.length){location.href='buscar.html';return}
+    dialog.showModal()
+    $('input',dialog).focus()
+  }
+  $('[data-search]').addEventListener('click',e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||!index.length)return
+    e.preventDefault();openSearch()
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!dialog.open){
+      const d=dropdowns.find(d=>d.open)
+      if(d){d.open=false;$('summary',d).focus()}
+    }
+    if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')&&!dialog.open){
+      e.preventDefault();openSearch()
+    }
+  })
+  dialog.addEventListener('click',e=>{
+    if(e.target.closest('a'))dialog.close()
+    if(e.target!==dialog)return
+    const b=dialog.getBoundingClientRect()
+    if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()
+  })
+  for(const box of all('.lookup')){
+    const form=$('form',box),input=$('input',box),list=$('.results',box),notice=$('.count',box)
+    const mini=!!box.closest('dialog')
+    if(!mini)input.value=new URLSearchParams(location.search).get('q')||''
+    function run(){
+      const query=input.value.trim()
+      const results=query?index.filter(x=>matches(query,x.label+' '+x.section+' '+x.body)).sort((a,b)=>Number(matches(query,b.label))-Number(matches(query,a.label))):mini?index.slice(0,11):index
+      notice.textContent=query?(results.length?`${results.length} resultado${results.length===1?'':'s'}`:'No encontramos coincidencias. Prueba con otra palabra.'):'Índice de CLiC'
+      list.replaceChildren()
+      for(const item of results){
+        const a=document.createElement('a')
+        a.href=item.url
+        if(item.url.startsWith('https://')){a.target='_blank';a.rel='noopener noreferrer'}
+        const span=document.createElement('span'),label=document.createElement('small')
+        label.textContent=item.section
+        span.append(label,item.label);a.append(span);list.append(a)
       }
-    });
-
-    // Reiniciar estado al pasar a escritorio
-    desktopQuery.addEventListener("change", function (event) {
-      if (event.matches) setOpen(false);
-    });
-  }
-
-  /* =======================================================================
-     2. Encabezado: alto real, sombra, compactado y progreso
-     ======================================================================= */
-  var header = document.getElementById("site-header");
-  var hero = document.querySelector(".hero");
-  var progressBar = document.querySelector(".scroll-progress__bar");
-
-  /**
-   * Publica el alto real del encabezado en --header-h. De ahí lo leen
-   * `scroll-padding-top` (para que los anclajes no queden tapados por el
-   * header fijo) y el panel del menú móvil.
-   */
-  var lastHeaderHeight = 0;
-
-  function syncHeaderHeight() {
-    if (!header) return;
-    var h = Math.round(header.getBoundingClientRect().height);
-    // Solo se escribe si cambió: evita recalcular estilos de más y cerrar el
-    // círculo con el ResizeObserver que llama a esta misma función.
-    if (h > 0 && h !== lastHeaderHeight) {
-      lastHeaderHeight = h;
-      root.style.setProperty("--header-h", h + "px");
+      return results
+    }
+    if(index.length){
+      input.addEventListener('input',run)
+      input.addEventListener('keydown',e=>{
+        if(e.key==='ArrowDown'&&list.firstElementChild){e.preventDefault();list.firstElementChild.focus()}
+      })
+      form.addEventListener('submit',e=>{
+        if(mini&&run().length===1){e.preventDefault();list.firstElementChild.click()}
+      })
+      run()
     }
   }
-
-  /* Medidas que solo cambian al redimensionar. Se cachean para no forzar al
-     navegador a recalcular el layout en cada fotograma de scroll. */
-  var maxScroll = 0;
-  var heroBottom = 0;
-
-  function measure() {
-    maxScroll = Math.max(root.scrollHeight - window.innerHeight, 0);
-    heroBottom = hero ? hero.offsetTop + hero.offsetHeight : 0;
-    syncHeaderHeight();
+  if(location.hash==='#buscar')openSearch()
+  const filters=$('.filters')
+  if(filters){
+    const tiles=all('.archive .tile')
+    function apply(){
+      const s=$('#filter').value,k=$('#tipo').value,y=$('#year').value
+      let count=0
+      for(const t of tiles){
+        const item=index.find(x=>x.url===$('a',t).getAttribute('href'))
+        t.hidden=!matches(s,t.textContent+' '+(item?.body||''))||(!!k&&k!==t.dataset.kind)||(!!y&&y!==t.dataset.year)
+        if(!t.hidden)count++
+      }
+      $('.archive .count').textContent=`${count} ${count===1?'actividad':'actividades'}`
+      $('.none').hidden=count!==0
+    }
+    filters.addEventListener('input',apply)
+    filters.addEventListener('submit',e=>{e.preventDefault();apply()})
+    filters.addEventListener('reset',()=>requestAnimationFrame(apply))
+    filters.hidden=false;apply()
   }
-
-  var parallaxOn = false;
-
-  function updateOnScroll() {
-    var y = window.scrollY || window.pageYOffset || 0;
-
-    syncSection(y);
-
-    if (header) {
-      header.classList.toggle("is-stuck", y > 8);
-      // El compactado solo aplica en escritorio (ver nota en el CSS).
-      header.classList.toggle(
-        "is-compact",
-        desktopQuery.matches && !menuOpen && y > 140
-      );
+  const print=$('.print')
+  if(print){print.hidden=false;print.addEventListener('click',()=>window.print())}
+  const mast=$('.mast'),progress=$('.line'),nav=all('.mast a[href^="#"]').filter(a=>a.hash!=='#inicio')
+  const sections=Array.from(new Set(nav.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean)))
+  let pending=false
+  function scroll(){
+    pending=false
+    const full=document.documentElement.scrollHeight-innerHeight
+    progress.style.transform=`scaleX(${full>0?Math.min(1,Math.max(0,scrollY/full)):0})`
+    const focus=Math.max(mast.offsetHeight+30,innerHeight*.32)
+    let active=null
+    for(const s of sections){
+      const b=s.getBoundingClientRect()
+      if(b.top<=focus&&b.bottom>focus)active=s
     }
-
-    // Barra de progreso: un scaleX, sin tocar el ancho. La variable se escribe
-    // en la propia barra, no en :root, para no invalidar el estilo de toda la
-    // página en cada fotograma.
-    if (progressBar) {
-      progressBar.style.setProperty(
-        "--scroll-progress",
-        maxScroll > 0 ? Math.min(y / maxScroll, 1).toFixed(4) : "0"
-      );
-    }
-
-    // Parallax del halo: 8% de la velocidad del scroll y solo mientras el hero
-    // sigue en pantalla. Más que esto se nota barato.
-    if (parallaxOn && hero && y < heroBottom + 200) {
-      hero.style.setProperty("--parallax", (y * 0.08).toFixed(1) + "px");
+    if(scrollY>=full-2)active=document.getElementById('contacto')||active
+    for(const link of nav){
+      const on=active&&(link.hash==='#'+active.id||(active.id==='actualidad'&&link.hash==='#novedades')||(active.id==='contacto'&&link.hash==='#unete'))
+      if(on)link.setAttribute('aria-current','location')
+      else link.removeAttribute('aria-current')
     }
   }
-
-  var ticking = false;
-
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () {
-      ticking = false;
-      updateOnScroll();
-    });
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(scroll)}}
+  window.addEventListener('scroll',schedule,{passive:true})
+  window.addEventListener('resize',schedule)
+  window.addEventListener('load',scroll)
+  scroll()
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const motion=new IntersectionObserver(items=>items.forEach(i=>{
+      if(i.isIntersecting){i.target.classList.add('appear');motion.unobserve(i.target)}
+    }),{rootMargin:'0px 0px 25px 0px'})
+    all('.section-title,.members article,.tile,.story,.fold,.report,.participate-grid article').forEach(el=>{
+      if(el.getBoundingClientRect().top>innerHeight)motion.observe(el)
+    })
   }
-
-  function refreshParallax() {
-    parallaxOn = !reduced() && window.matchMedia("(min-width: 760px)").matches;
-    if (!parallaxOn && hero) hero.style.removeProperty("--parallax");
-  }
-
-  measure();
-  refreshParallax();
-  updateOnScroll();
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", function () {
-    measure();
-    refreshParallax();
-    updateOnScroll();
-  });
-  window.addEventListener("load", measure);
-
-  // El alto del encabezado cambia al compactarse: mantenerlo sincronizado.
-  if (header && "ResizeObserver" in window) {
-    new ResizeObserver(syncHeaderHeight).observe(header);
-  }
-
-  /* =======================================================================
-     3. Revelado escalonado al entrar en pantalla
-     ======================================================================= */
-  var revealables = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
-
-  function showAllReveals() {
-    revealables.forEach(function (el) {
-      el.style.removeProperty("--reveal-delay");
-      el.classList.add("is-visible");
-    });
-  }
-
-  /**
-   * Reparte el retardo por grupos: los elementos que comparten padre —las
-   * tarjetas de una grilla, los bloques de una lista— entran uno tras otro.
-   * Un encabezado suelto no tiene hermanos, así que entra sin retardo.
-   */
-  function assignStagger() {
-    var counts = new Map();
-    revealables.forEach(function (el) {
-      var parent = el.parentElement;
-      var index = counts.get(parent) || 0;
-      counts.set(parent, index + 1);
-      el.style.setProperty("--reveal-delay", Math.min(index * 85, 340) + "ms");
-    });
-  }
-
-  var revealObserver = null;
-
-  if (revealables.length) {
-    if (reduced() || !("IntersectionObserver" in window)) {
-      showAllReveals();
-    } else {
-      assignStagger();
-
-      revealObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          });
-        },
-        { rootMargin: "0px 0px -12% 0px", threshold: 0.1 }
-      );
-
-      revealables.forEach(function (el) {
-        revealObserver.observe(el);
-      });
-    }
-  }
-
-  /* =======================================================================
-     4. Contadores del hero
-     ======================================================================= */
-  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-count]"));
-  var formatter = new Intl.NumberFormat("es-CL");
-
-  function renderCount(el, value) {
-    var decimals = parseInt(el.getAttribute("data-count-decimals") || "0", 10);
-    var text = decimals
-      ? value.toFixed(decimals).replace(".", ",")
-      : formatter.format(Math.round(value));
-    el.textContent =
-      (el.getAttribute("data-count-prefix") || "") +
-      text +
-      (el.getAttribute("data-count-suffix") || "");
-  }
-
-  function finishCounter(el) {
-    renderCount(el, parseFloat(el.getAttribute("data-count")));
-  }
-
-  function runCounter(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    if (isNaN(target)) return;
-
-    if (reduced()) {
-      renderCount(el, target);
-      return;
-    }
-
-    var duration = parseInt(el.getAttribute("data-count-duration") || "1200", 10);
-    var start = null;
-
-    var step = function (now) {
-      if (start === null) start = now;
-      var t = Math.min((now - start) / duration, 1);
-      // easeOutCubic: sube rápido y se posa suave, sin pasarse del objetivo.
-      renderCount(el, target * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(step);
-    };
-
-    requestAnimationFrame(step);
-  }
-
-  if (counters.length) {
-    if (reduced() || !("IntersectionObserver" in window)) {
-      counters.forEach(finishCounter);
-    } else {
-      counters.forEach(function (el) {
-        renderCount(el, 0);
-      });
-
-      var countObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            countObserver.unobserve(entry.target);
-            runCounter(entry.target);
-          });
-        },
-        { threshold: 0.6 }
-      );
-
-      counters.forEach(function (el) {
-        countObserver.observe(el);
-      });
-    }
-  }
-
-  /* =======================================================================
-     5. Sección activa en la navegación
-     ======================================================================= */
-  function syncSection(y) {
-    if (!sections.length) return;
-    // No depender del clic ni de la altura de las tarjetas desplegables.
-    var line = Math.max(lastHeaderHeight + 24, Math.min(window.innerHeight * 0.35, 250));
-    var current = sections[0];
-    for (var item of sections) {
-      if (item.section.getBoundingClientRect().top > line) break;
-      current = item;
-    }
-    if (y > 0 && y + window.innerHeight >= root.scrollHeight - 2) {
-      current = sections[sections.length - 1];
-    }
-    if (activeLink === current.link) return;
-    activeLink = current.link;
-    sections.forEach(function (item) {
-      var active = item.link === activeLink;
-      item.link.classList.toggle("clic-active", active);
-      if (active) item.link.setAttribute("aria-current", "location");
-      else item.link.removeAttribute("aria-current");
-    });
-  }
-
-  // El contenido cambia de altura al abrir acordeones o al cargar las fuentes.
-  if (sections.length && "ResizeObserver" in window) {
-    new ResizeObserver(function () {
-      measure();
-      onScroll();
-    }).observe(document.querySelector("main"));
-  }
-
-  /* =======================================================================
-     6. Año en el pie de página
-     ======================================================================= */
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
-
-  /* =======================================================================
-     Si la preferencia de movimiento cambia con la página ya abierta
-     ======================================================================= */
-  motionQuery.addEventListener("change", function () {
-    refreshParallax();
-    if (reduced()) {
-      if (revealObserver) revealObserver.disconnect();
-      showAllReveals();
-      counters.forEach(finishCounter);
-    }
-    updateOnScroll();
-  });
-})();
+})()

@@ -1,0 +1,33 @@
+{
+  "visible": true,
+  "slug": "visita-global66",
+  "titulo": "Visita a Global66",
+  "tipo": "Visita institucional",
+  "fecha": "",
+  "hora": "",
+  "lugar": "Santiago",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "En las oficinas de Global66 en Santiago conocimos cómo una empresa de tecnología financiera elige en qué proyectos usar inteligencia artificial.",
+  "apartados": [
+    {
+      "subtitulo": "Del problema a la herramienta",
+      "texto": "Emilia Valladares conversó con el grupo sobre los proyectos en curso y las herramientas que el equipo de Global66 estaba priorizando. Al cierre, los asistentes hicieron preguntas a profesionales de distintas áreas."
+    },
+    {
+      "subtitulo": "Una decisión de negocio",
+      "texto": "Escoger qué proceso automatizar exige definir qué se quiere mejorar y cómo se reconocerá un error. En los servicios financieros, una decisión que ahorra tiempo también puede afectar el acceso a un servicio y la confianza de quienes lo usan."
+    }
+  ],
+  "pregunta": "¿Qué decisión dejarías en manos de una persona y cómo comprobarías si la automatización beneficia al cliente?",
+  "fotos": [
+    {
+      "archivo": "assets/img/visita-global66.webp",
+      "descripcion": "Visita de CLiC en Santiago. Fotografía de Global66"
+    }
+  ],
+  "publicacion": "https://es.linkedin.com/posts/global66_clic-global66-activity-7444755812402565120--6Ig",
+  "informe": "assets/img/subidas/resena-visita-global66.pdf",
+  "claves": "fintech IA"
+}

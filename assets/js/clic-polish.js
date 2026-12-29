@@ -1,125 +1,81 @@
-/* CLiC: microinteracciones y acordeones accesibles */
-document.addEventListener('DOMContentLoaded',()=>{
- const groups=document.querySelectorAll('.clic-collapsible-grid');
- groups.forEach(group=>group.querySelectorAll('details').forEach(detail=>{
-  // La cabecera ocupa toda la tarjeta cerrada; la superficie abierta
-  // también responde, sin interferir con enlaces ni selección de texto.
-  detail.addEventListener('click',event=>{
-   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   if(event.target.closest('summary,a,button,input,select,textarea,label,[contenteditable],[role="button"]'))return;
-   if(window.getSelection()?.isCollapsed===false)return;
-   detail.open=!detail.open;
-   if(!detail.open)detail.querySelector('summary').focus({preventScroll:true});
-  });
-  detail.addEventListener('toggle',()=>{if(detail.open)group.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false})});
- }));
-
- // El buscador usa los mismos destinos y el mismo orden que el menú.
- const trigger=document.getElementById('clic-search-open');
- const overlay=document.getElementById('clic-site-search');
- if(trigger && overlay){
-  const input=document.getElementById('clic-global-input');
-  const results=document.getElementById('clic-global-results');
-  const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-  const synonyms={
-   equipo:'directiva', agenda:'próximas actividades calendario de actividades',
-   informes:'biblioteca de publicaciones', unete:'postulaciones inscripciones contacto'
-  };
-  const entries=[];
-  document.querySelectorAll('#primary-nav a[href]').forEach(link=>{
-   const id=link.hash.slice(1);
-   entries.push({label:link.textContent.trim(),href:link.getAttribute('href'),keywords:synonyms[id]||''});
-   if(id==='proposito')entries.push({label:'Qué hacemos',href:link.getAttribute('href').replace('#proposito','#hacemos'),keywords:'iniciativas'});
-  });
-  function setSearch(open){
-   overlay.hidden=!open;
-   trigger.setAttribute('aria-expanded',String(open));
-   if(open)input.focus();
+// Agenda y fechas de cierre. Las fechas civiles son de Santiago, sin conversión a la zona del visitante.
+(() => {
+  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santiago'}).format(new Date())
+  for(const el of document.querySelectorAll('[data-close]')){
+    if(el.dataset.close<today)el.textContent=el.closest('#postulaciones')?'Postulaciones cerradas.':'Inscripción cerrada.'
   }
-  function dismiss(){
-   setSearch(false);
-   const toggle=document.getElementById('nav-toggle');
-   (trigger.getClientRects().length ? trigger : toggle).focus({preventScroll:true});
-  }
-  trigger.addEventListener('click',()=>setSearch(overlay.hidden));
-  document.getElementById('clic-search-close').addEventListener('click',dismiss);
-  document.addEventListener('keydown',event=>{
-   if(event.key==='Escape' && !overlay.hidden)dismiss();
-  });
-  input.addEventListener('input',()=>{
-   results.replaceChildren();
-   const q=normalize(input.value);
-   if(!q)return;
-   for(const {label,href,keywords} of entries){
-    if(!normalize(label+' '+keywords).includes(q))continue;
-    const a=document.createElement('a');
-    a.href=href;
-    a.textContent=label;
-    results.append(a);
-   }
-   if(!results.children.length)results.textContent='No se encontraron resultados.';
-  });
-  results.addEventListener('click',event=>{
-   if(event.target.closest('a'))setSearch(false);
-  });
-  document.querySelector('#primary-nav').addEventListener('click',event=>{
-   if(event.target.closest('a'))setSearch(false);
-  });
-  window.addEventListener('hashchange',()=>setSearch(location.hash==='#buscar'));
-  if(location.hash==='#buscar')setSearch(true);
- }
- // Revelado gradual de toda la interfaz (no solo la portada).
- const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
- let observer=null;
- const selectors=[
-  'main .hero__title','main .hero__text','main .section__head',
-  'main .section__title','main .lede','main .clic-about__body > *',
-  'main .clic-reveal-card','main .news-card','main .clic-news-guide article',
-  'main .clic-archive-grid article','main .clic-week-nav','main .clic-week',
-  'main .cta-band__inner > *','main .team-card','main .team-grid > *',
-  'main .clic-photo-slot','main .grid > article','main .grid > a',
-  'main .section > .wrap > p','footer .footer__grid > *'
- ];
- const targets=[...new Set([...document.querySelectorAll(selectors.join(','))])].filter(el=>{
-  return !el.closest('[hidden],template')&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden';
- });
- function clearMotion(){
-  if(observer){observer.disconnect();observer=null}
-  targets.forEach(el=>el.classList.remove('clic-scroll-ready'));
- }
- function startMotion(){
-  if(motion.matches||!('IntersectionObserver' in window)){clearMotion();return}
-  clearMotion();
-  observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add('clic-scroll-visible');
-     observer.unobserve(entry.target);
+  for(const list of document.querySelectorAll('.future,.highlights')){
+    for(const item of list.querySelectorAll('[data-day]')){
+      if(item.dataset.day<today)item.remove()
     }
-   });
-  },{threshold:0.07,rootMargin:'0px 0px -25px 0px'});
-  targets.forEach((el,i)=>{
-   el.classList.add('clic-scroll-reveal');
-   el.style.setProperty('--clic-delay',((i%3)*65)+'ms');
-   const rect=el.getBoundingClientRect();
-   if(rect.top<window.innerHeight*0.92&&rect.bottom>0){el.classList.add('clic-scroll-visible')}
-   else{el.classList.add('clic-scroll-ready');observer.observe(el)}
-  });
- }
- startMotion();
- motion.addEventListener('change',startMotion);
- // Parallax muy sutil solo en fondos decorativos, nunca en textos o controles.
- const decorative=[...document.querySelectorAll('.clic-about')];
- let pending=false;
- function updateParallax(){
-  pending=false;
-  if(motion.matches)return;
-  decorative.forEach(el=>{
-   const rect=el.getBoundingClientRect();
-   if(rect.bottom<0||rect.top>innerHeight)return;
-   const progress=(innerHeight-rect.top)/(innerHeight+rect.height);
-   el.style.setProperty('--clic-parallax-y',((progress-.5)*16).toFixed(1)+'px');
-  });
- }
- window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(updateParallax)}},{passive:true});
-});
+    if(!list.querySelector('[data-day]')&&list.querySelector('[hidden]'))list.querySelector('[hidden]').hidden=false
+  }
+  const cal=document.querySelector('.calendar')
+  if(!cal)return
+  const data=JSON.parse(document.querySelector('#agenda-data').textContent)
+  const days=cal.querySelector('.days'),heading=cal.querySelector('h3'),out=cal.querySelector('.day-list')
+  const dates=key=>new Date(key+'T12:00Z')
+  const key=d=>d.toISOString().slice(0,10)
+  const add=(d,n)=>new Date(d.getTime()+n*86400000)
+  const monday=d=>add(d,-((d.getUTCDay()+6)%7))
+  const label=(d,options)=>new Intl.DateTimeFormat('es-CL',{timeZone:'UTC',...options}).format(d)
+  const full=d=>label(d,{day:'numeric',month:'long',year:'numeric'})
+  let mode='week',cursor=dates(today),selected=''
+  function draw(){
+    const weekly=mode==='week'
+    const first=weekly?cursor:new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth(),1,12))
+    const start=monday(first),end=weekly?add(start,6):new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0,12))
+    heading.textContent=weekly?new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).formatRange(start,end):label(first,{month:'long',year:'numeric'})
+    days.replaceChildren()
+    for(const name of ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']){
+      const el=document.createElement('span');el.textContent=name;days.append(el)
+    }
+    const events=data.filter(x=>x.day>=key(weekly?start:first)&&x.day<=key(end)).sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))
+    for(let d=start;d<=end;d=add(d,1)){
+      const id=key(d)
+      if(!weekly&&d<first){days.append(document.createElement('div'));continue}
+      const btn=document.createElement('button')
+      const ev=events.filter(a=>a.day===id)
+      btn.textContent=String(d.getUTCDate())
+      btn.dataset.date=id
+      btn.setAttribute('aria-pressed',String(id===selected))
+      btn.setAttribute('aria-label',[full(d),...ev.map(x=>x.title)].join(', '))
+      if(id===today)btn.setAttribute('aria-current','date')
+      if(ev.length)btn.className='busy'
+      days.append(btn)
+    }
+    out.replaceChildren()
+    const display=events.filter(x=>!selected||x.day===selected)
+    if(selected&&!display.length)out.textContent=full(dates(selected))+' · Sin actividades confirmadas.'
+    if(!selected&&!events.length)out.textContent=weekly?'No hay actividades para esta semana.':'No hay actividades para este mes.'
+    for(const x of display){
+      const a=document.createElement('a')
+      a.href=x.url;a.textContent=`${full(dates(x.day))}${x.time?' · '+x.time+' h':''} · ${x.title} →`
+      out.append(a)
+    }
+    cal.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.mode===mode)))
+  }
+  cal.addEventListener('click',ev=>{
+    const btn=ev.target.closest('button')
+    if(!btn)return
+    const {date,mode:next,step}=btn.dataset
+    if(date){
+      cursor=dates(date);selected=selected===date?'':date
+      draw();days.querySelector(`[data-date="${date}"]`).focus({preventScroll:true});return
+    }
+    selected=''
+    if(next)mode=next
+    if(step==='0')cursor=dates(today)
+    else if(step)cursor=mode==='week'?add(cursor,Number(step)*7):new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth()+Number(step),1,12))
+    draw()
+  })
+  const last=document.querySelector('[data-last]')
+  if(last){
+    last.hidden=false
+    last.addEventListener('click',()=>{
+      cursor=dates(last.dataset.last);selected=last.dataset.last;draw()
+      days.querySelector('[aria-pressed="true"]').focus({preventScroll:true});cal.scrollIntoView({block:'center'})
+    })
+  }
+  draw();cal.hidden=false
+})()

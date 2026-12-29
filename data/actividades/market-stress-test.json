@@ -1,0 +1,24 @@
+{
+  "visible": true,
+  "slug": "market-stress-test",
+  "titulo": "Primer Market Stress Test",
+  "tipo": "Simulación",
+  "fecha": "2026-06-04",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "La primera edición reunió a jóvenes de distintas disciplinas para resolver un caso corporativo en equipo.",
+  "apartados": [],
+  "pregunta": "",
+  "fotos": [
+    {
+      "archivo": "assets/img/equipo-primer-mst.webp",
+      "descripcion": "Equipo de CLiC en la primera edición de Market Stress Test"
+    }
+  ],
+  "publicacion": "",
+  "informe": "",
+  "claves": "MST"
+}

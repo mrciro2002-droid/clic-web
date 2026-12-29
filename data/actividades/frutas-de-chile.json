@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "slug": "frutas-de-chile",
+  "titulo": "Visita a Frutas de Chile",
+  "tipo": "Visita institucional",
+  "fecha": "",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "El grupo de CLiC visitó Frutas de Chile para conversar con representantes de la organización sobre el sector frutícola.",
+  "apartados": [],
+  "pregunta": "",
+  "fotos": [
+    {
+      "archivo": "assets/img/frutas-de-chile-grupo.webp",
+      "descripcion": "Foto grupal en Frutas de Chile"
+    },
+    {
+      "archivo": "assets/img/frutas-de-chile-reunion.webp",
+      "descripcion": "Conversación de CLiC con representantes de Frutas de Chile"
+    }
+  ],
+  "publicacion": "",
+  "informe": "",
+  "claves": "agricultura"
+}

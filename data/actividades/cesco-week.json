@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "slug": "cesco-week",
+  "titulo": "CLiC en CESCO Week",
+  "tipo": "Encuentro",
+  "fecha": "",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "Participamos en una jornada de CESCO Week, un espacio de encuentro en torno a la minería.",
+  "apartados": [],
+  "pregunta": "",
+  "fotos": [
+    {
+      "archivo": "assets/img/cesco-week-actividad.webp",
+      "descripcion": "Mesa de trabajo en una jornada de CESCO Week"
+    },
+    {
+      "archivo": "assets/img/cesco-week-encuentro.webp",
+      "descripcion": "Participantes de CLiC en CESCO Week"
+    }
+  ],
+  "publicacion": "",
+  "informe": "",
+  "claves": "minero"
+}

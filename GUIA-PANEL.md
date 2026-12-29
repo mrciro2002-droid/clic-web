@@ -1,145 +1,33 @@
-# Guía del panel CLIC
+# Cómo mantener la web de CLiC
 
-Para actualizar la página web sin tocar código.
-No hace falta saber nada técnico ni instalar nada.
+Abre [Pages CMS](https://app.pagescms.org/) con una cuenta autorizada, elige el repositorio mrciro2002-droid/clic-web y verifica la rama. Guardar en main activa la publicación. Una rama de revisión permite preparar los cambios antes de integrarlos.
 
----
+El repositorio es público. Aunque desmarques «Mostrar en el sitio», el archivo y su historial seguirán en GitHub. Usa únicamente textos, fotos y documentos aprobados para difusión. Conserva las respuestas, listados de asistentes, teléfonos personales y documentos internos fuera del repositorio.
 
-## 1. Entrar al panel
+## Publicar una actividad
 
-1. Abre **[app.pagescms.org](https://app.pagescms.org)** (sirve en el
-   computador y en el teléfono).
-2. Entra con el **correo al que te llegó la invitación**.
-3. Elige el proyecto **clic-web**.
+1. Crea una ficha en **Actividades y calendario**. Asigna un identificador único, como visita-sqm. Mantén ese identificador para que los enlaces compartidos sigan funcionando.
+2. Completa el título, tipo, resumen y fecha. La agenda usa la hora de Santiago. Escribe la hora como 15:30. Explica en el resumen a quién va dirigida la actividad y cómo se confirman los cupos.
+3. Selecciona **Por confirmar** si la actividad tiene fecha y aún faltan las inscripciones. Para abrirlas, elige **Abierta** y completa el último día de inscripción y el enlace HTTPS que permite responder. El cierre puede coincidir con el día de la actividad.
+4. Añade palabras que ayuden a buscar, por ejemplo MST o minería. Añade fotografías con una descripción breve. La primera se usa como portada. La ficha conserva la imagen completa.
+5. Marca **Mostrar en el sitio** y guarda. La agenda, las novedades, las inscripciones y el buscador se generan a partir de la misma ficha.
+6. Si se llenan los cupos, usa **Cupos agotados**. Si se cierra antes de plazo, usa **Cerrada** y cierra también el formulario externo. El sitio no controla la recepción de respuestas en Microsoft Forms.
 
-Ya estás dentro. Verás tres secciones en el menú:
+## Archivar y publicar la reseña
 
-| Sección | Qué contiene |
-|---|---|
-| **Novedades** | Las tarjetas de "Lo último de CLIC" en la portada |
-| **Equipo** | Las tarjetas de la página Equipo |
-| **Contacto y redes** | Correo, teléfono, WhatsApp, Instagram y LinkedIn del pie |
+Después del encuentro, actualiza la misma ficha y marca **Realizada**. Añade secciones de la reseña, fotos, el enlace a la publicación original y, si corresponde, un PDF aprobado. Un registro histórico sin fecha puede guardarse como realizado. Aparecerá en el archivo y en la búsqueda.
 
-**Guarda la página en favoritos.** En el teléfono puedes añadirla a la
-pantalla de inicio y se abre como si fuera una app.
+Una fecha pasada lleva la actividad al archivo al regenerar el sitio. El navegador oculta las inscripciones vencidas al cargar la página. Para reflejar el cambio completo, guarda la ficha actualizada después del encuentro. Los PDF se suben por separado. Si editas la reseña, revisa también su PDF.
 
----
+## Postulaciones, noticias e informes
 
-## 2. Publicar una novedad
+- **Postulaciones a CLiC** controla el formulario general. Usa **Disponible** con el enlace público de respuesta. Deja el plazo vacío si la convocatoria no tiene un cierre anunciado. Selecciona **Cerrada** o **Por confirmar** para retirar el enlace.
+- En Microsoft Forms usa la opción **Recopilar respuestas** y comprueba el enlace en una ventana privada antes de guardarlo. Evita los enlaces de edición.
+- **Novedades de CLiC** sirve para comunicados y alianzas. Las actividades con fecha ya aparecen en las novedades. Evita duplicarlas.
+- **Noticias de actualidad** reúne noticias externas seleccionadas por el equipo. Añade una síntesis propia, fecha de publicación, fuente y enlace directo al artículo original. La selección se actualiza desde el panel.
+- **Biblioteca de informes** reúne estudios con portada, período y vínculo público. Las reseñas descargables se incorporan desde las actividades.
+- **Portada y presentación**, **Equipo** y **Contacto y redes** permiten mantener textos, integrantes, funciones, perfiles y datos de contacto. Cuando no haya un retrato autorizado se mostrarán las iniciales.
 
-1. Entra a **Novedades**.
-2. Toca **Add entry** (o "Añadir").
-3. Completa:
+## Revisar el resultado
 
-   - **Título** — máximo 60 caracteres. Corto y directo.
-     *"Postulaciones abiertas"*, no *"Se encuentran abiertas las postulaciones
-     para el proceso de admisión del segundo semestre"*.
-   - **Etiqueta** — elige una de la lista (Convocatoria, Actividad,
-     Institucional, Comunicado, Contenido).
-   - **Fecha** — solo sirve para ordenar. Las más nuevas salen primero.
-   - **Resumen** — máximo 180 caracteres. Dos o tres líneas.
-   - **Enlace** — a dónde lleva la tarjeta al hacer clic: un post de
-     Instagram, LinkedIn, un PDF. Tiene que empezar con `https://`.
-     Si lo dejas vacío, la tarjeta se ve pero no es clicable.
-   - **Mostrar en el sitio** — déjalo activado.
-
-4. Toca **Save**.
-
-**La web tarda uno o dos minutos en actualizarse.** Si la abres al toque y no
-ves el cambio, espera un momento y recarga.
-
-### Para ocultar una novedad sin borrarla
-
-Ábrela y desactiva **Mostrar en el sitio**. Deja de aparecer en la web, pero
-queda guardada por si la quieres de vuelta.
-
-### ¿Cuántas novedades poner?
-
-Tres o seis se ven bien: la portada las acomoda en filas parejas. Con cuatro o
-cinco queda un hueco. No es grave, pero se nota.
-
----
-
-## 3. Subir una imagen
-
-Las fotos se usan hoy en **las tarjetas del Equipo** (el campo *Foto*).
-
-1. En la tarjeta de la persona, toca el campo **Foto**.
-2. Arrastra la imagen o tócala para elegirla desde el teléfono.
-3. Guarda.
-
-**Reglas:**
-
-- Formatos: `jpg`, `png`, `webp`.
-- **Cuadrada**, mínimo 150×150 píxeles. Si es rectangular, el sitio la recorta
-  al centro y puede cortar cabezas.
-- Cuanto más liviana, mejor. Una foto de 5 MB hace lenta la página.
-  Bajo 300 KB es ideal.
-- No hace falta que renombres el archivo: el panel le limpia el nombre solo.
-
-Si no pones foto, se muestran las **iniciales** sobre el cuadrado azul. Se ve
-bien y es perfectamente válido: mejor sin foto que con una foto mala.
-
-> Las tarjetas de **novedades** todavía no llevan imagen. Añadirlas requiere
-> una decisión de diseño y queda para más adelante.
-
----
-
-## 4. Editar un enlace
-
-Todos los enlaces del pie de página (Instagram, LinkedIn, WhatsApp, correo,
-teléfono) están en **Contacto y redes**. Los cambias ahí una vez y se
-actualizan en **las dos páginas** del sitio a la vez.
-
-- **Instagram** y **LinkedIn**: pega la dirección completa, empezando por
-  `https://`.
-- **WhatsApp**: solo números, con código de país y sin el `+`.
-  Ejemplo: `56945813714`.
-- **Teléfono**: escríbelo como quieres que se lea. Ejemplo: `+56 9 4581 3714`.
-
-El enlace de cada persona del equipo (su LinkedIn) se edita en **Equipo**, en
-la tarjeta correspondiente.
-
----
-
-## 5. Qué NO tocar
-
-El panel solo te muestra lo que es seguro cambiar. Aun así:
-
-**No borres a todos los integrantes del equipo.** La página quedaría vacía.
-
-**No pegues texto con formato desde Word.** Escribe directo en el panel o pega
-como texto plano. El formato de Word arrastra estilos invisibles que rompen la
-tipografía del sitio.
-
-**No ignores los límites de caracteres.** No son una sugerencia: el diseño
-está calculado para esas longitudes. Si te pasas, el sistema recorta el texto
-solo y queda con puntos suspensivos.
-
-**No hay nada más que puedas romper desde el panel.** Los títulos de las
-secciones, los colores, el menú, las animaciones y la estructura de las
-páginas no están en el panel a propósito. Si hay que cambiar algo de eso,
-avísale a Valentina.
-
----
-
-## 6. Si algo sale mal
-
-**Guardaste algo y la web no cambia.**
-Espera dos minutos y recarga con `Ctrl` + `F5` (o `Cmd` + `Shift` + `R` en
-Mac). El navegador a veces muestra la versión vieja guardada.
-
-**Publicaste algo con un error.**
-Vuelve al panel, corrígelo y guarda de nuevo. Nada es definitivo.
-
-**Borraste algo sin querer.**
-No se pierde: queda registrado el cambio y se puede recuperar. Avísale a
-Valentina antes de intentar arreglarlo por tu cuenta.
-
-**La web se ve rara o rota.**
-Avisa de inmediato y **no sigas guardando cambios**. Se puede volver a la
-versión anterior en minutos.
-
----
-
-*Cualquier duda que no esté acá, pregúntale a Valentina antes de improvisar.*
+En [Actions](https://github.com/mrciro2002-droid/clic-web/actions) comprueba que el despliegue terminó correctamente. Abre la web desde un celular y una ventana privada. Revisa la fecha, el acceso al formulario, las imágenes y los enlaces. Si la compilación falla, revisa el mensaje en el paso de generación de contenido. Corrige el campo o recurso indicado y vuelve a guardar.

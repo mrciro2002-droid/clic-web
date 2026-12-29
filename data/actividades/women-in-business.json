@@ -1,0 +1,41 @@
+{
+  "visible": true,
+  "slug": "women-in-business",
+  "titulo": "Women in Business II",
+  "tipo": "Conversatorio",
+  "fecha": "2026-11-23",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "En la segunda edición de Women in Business conversamos con Vjera Razmilić sobre liderazgo femenino y cumplimiento normativo.",
+  "apartados": [
+    {
+      "subtitulo": "Liderazgo y cumplimiento",
+      "texto": "El formato de grupo pequeño permitió preguntar por decisiones de la vida profesional. ¿Cómo se construye una trayectoria en cumplimiento? ¿Qué significa formar equipos en los que se pueda cuestionar una decisión?"
+    },
+    {
+      "subtitulo": "Del protocolo a la conversación",
+      "texto": "Un canal de denuncias puede existir en el papel y aun así resultar difícil de usar. Pensar quién recibe una alerta y cómo reacciona una jefatura ayuda a entender la relación entre el liderazgo y la confianza dentro de una organización."
+    }
+  ],
+  "pregunta": "¿Qué harías para que una persona se sienta segura al plantear una inquietud en su equipo?",
+  "fotos": [
+    {
+      "archivo": "assets/img/women-in-business.webp",
+      "descripcion": "Encuentro de CLiC con Vjera Razmilić"
+    },
+    {
+      "archivo": "assets/img/women-in-business-encuentro.webp",
+      "descripcion": "Participantes de Women in Business conversan en torno a una mesa"
+    },
+    {
+      "archivo": "assets/img/women-in-business-teck-grupo.webp",
+      "descripcion": "Foto de grupo de Women in Business en Teck"
+    }
+  ],
+  "publicacion": "https://es.linkedin.com/posts/estudiantesclic_gran-jornada-en-nuestra-segunda-edici%C3%B3n-de-activity-7532215831682904064-rllo",
+  "informe": "assets/img/subidas/resena-women-in-business.pdf",
+  "claves": "WIB compliance Teck"
+}

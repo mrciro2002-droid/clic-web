@@ -1,0 +1,33 @@
+{
+  "visible": true,
+  "slug": "visita-sqm",
+  "titulo": "Visita a SQM",
+  "tipo": "Visita institucional",
+  "fecha": "2026-09-04",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "Visitamos las oficinas corporativas de SQM para conocer de cerca el trabajo de una empresa del sector minero.",
+  "apartados": [
+    {
+      "subtitulo": "La industria desde sus oficinas",
+      "texto": "Una visita institucional cambia el punto de partida de una conversación sobre el mercado. En lugar de comenzar con una definición, los jóvenes pueden preguntar cómo se organiza un equipo y qué decisiones se toman dentro de la empresa."
+    },
+    {
+      "subtitulo": "Una mirada desde la libre competencia",
+      "texto": "El sector minero permite examinar una cadena que va desde la extracción hasta la venta de insumos a otras industrias. Distinguir quién produce, quién distribuye y qué alternativas tienen los compradores es un primer paso para analizar cómo funciona ese mercado."
+    }
+  ],
+  "pregunta": "¿Qué información necesitarías para determinar si dos insumos mineros son sustitutos para un comprador?",
+  "fotos": [
+    {
+      "archivo": "assets/img/visita-sqm.webp",
+      "descripcion": "Grupo de CLiC en las oficinas corporativas de SQM"
+    }
+  ],
+  "publicacion": "https://es.linkedin.com/posts/estudiantesclic_el-pasado-4-de-septiembre-como-equipo-de-activity-7507870664771596290-_rGH",
+  "informe": "assets/img/subidas/resena-visita-sqm.pdf",
+  "claves": "minería litio"
+}
