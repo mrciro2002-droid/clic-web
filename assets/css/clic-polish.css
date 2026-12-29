@@ -72,3 +72,8 @@ body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:rgb(12 50 65 
 .members .member-photo-link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 @media(max-width:800px){.members article{grid-template-columns:clamp(100px,20vw,130px) minmax(0,1fr)}.members .initials{width:clamp(100px,20vw,130px);height:clamp(100px,20vw,130px)}}
 @media(max-width:420px){.members article{grid-template-columns:94px minmax(0,1fr);gap:10px 14px}.members .initials{width:94px;height:94px}}
+
+/* Equipo: retratos protagonistas, proporcionados al bloque del nombre */
+@media(min-width:801px){.members .initials{width:min(100%,230px);height:auto;aspect-ratio:1/1;max-width:230px;margin-bottom:22px}.members h3{font-size:clamp(1.2rem,1.65vw,1.65rem);line-height:1.2}}
+@media(min-width:421px) and (max-width:800px){.members article{grid-template-columns:clamp(145px,25vw,190px) minmax(0,1fr);column-gap:22px}.members .initials{width:100%;height:auto;aspect-ratio:1/1}.members h3{font-size:clamp(1.25rem,2.8vw,1.65rem)}}
+@media(max-width:420px){.members article{grid-template-columns:116px minmax(0,1fr)}.members .initials{width:116px;height:116px}.members h3{font-size:1.2rem}}
