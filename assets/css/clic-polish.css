@@ -77,3 +77,9 @@ body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:rgb(12 50 65 
 @media(min-width:801px){.members .initials{width:min(100%,230px);height:auto;aspect-ratio:1/1;max-width:230px;margin-bottom:22px}.members h3{font-size:clamp(1.2rem,1.65vw,1.65rem);line-height:1.2}}
 @media(min-width:421px) and (max-width:800px){.members article{grid-template-columns:clamp(145px,25vw,190px) minmax(0,1fr);column-gap:22px}.members .initials{width:100%;height:auto;aspect-ratio:1/1}.members h3{font-size:clamp(1.25rem,2.8vw,1.65rem)}}
 @media(max-width:420px){.members article{grid-template-columns:116px minmax(0,1fr)}.members .initials{width:116px;height:116px}.members h3{font-size:1.2rem}}
+
+/* Calendario: rango legible y controles separados */
+.cal-move{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:clamp(12px,2vw,24px);width:min(100%,680px)}
+.cal-move h3{margin:0;text-align:center;line-height:1.35;font-size:clamp(1.05rem,1.65vw,1.42rem);letter-spacing:0;text-transform:none;text-wrap:balance}
+.cal-move .square{width:44px;height:44px;display:grid;place-items:center;flex:none}
+@media(max-width:700px){.cal-nav{flex-direction:column;align-items:stretch;gap:18px}.cal-move{width:100%;grid-template-columns:44px minmax(0,1fr) 44px;gap:10px}.cal-move h3{font-size:clamp(.98rem,3.6vw,1.2rem);line-height:1.4}.cal-view{justify-content:center}}
