@@ -18,12 +18,12 @@ const entries=[
 writeFileSync('assets/js/indice.js','// Generado por scripts/construir.mjs\nwindow.clicIndex='+json(entries)+';\n')
 const banner=(titulo,txt='')=>`<div class="wrap intro"><a class="back" href="index.html">← Inicio</a><h1>${e(titulo)}</h1>${txt?`<p class="lead">${e(txt)}</p>`:''}</div>`
 const describe=(f,t,m,body,cur)=>page(f+'.html',t,m,banner(t)+body,cur)
-page('index.html','CLiC',portada.bajada,hero+recientes()+agenda+info+iniciativasHTML+pilaresHTML+team+actual()+participa)
-describe('equipo','Equipo de CLiC','Directiva, responsabilidades y perfiles de la Cámara.',team+participa,'#equipo')
-describe('quienes-somos','Conoce la Cámara',portada.presentacion,info+iniciativasHTML+pilaresHTML+team,'#proposito')
-describe('pilares','Principios de CLiC','Libre competencia, buenas prácticas corporativas y liderazgo joven.',pilaresHTML+iniciativasHTML,'#pilares')
+page('index.html','CLiC',portada.bajada,hero+info+iniciativasHTML+pilaresHTML+team+recientes()+actual()+agenda+participa)
+describe('equipo','Equipo de CLiC','Directiva, responsabilidades y perfiles de la Cámara.',team,'#equipo')
+describe('quienes-somos','Conoce la Cámara',portada.presentacion,info+iniciativasHTML,'#proposito')
+describe('pilares','Principios de CLiC','Libre competencia, buenas prácticas corporativas y liderazgo joven.',pilaresHTML,'#pilares')
 describe('novedades','Noticias y actividades','Encuentros y convocatorias de CLiC y noticias sobre libre competencia en Chile.',recientes(true)+actual(true),'#novedades')
-describe('agenda','Agenda de CLiC','Calendario semanal y mensual con acceso a inscripciones.',agenda+recientes(),'#agenda')
+describe('agenda','Agenda de CLiC','Calendario semanal y mensual con acceso a inscripciones.',agenda,'#agenda')
 describe('participa','Inscripciones y contacto','Inscripciones, postulación a la Cámara y propuestas de colaboración.',participa,'#unete')
 const options=values=>Array.from(new Set(values)).map(v=>`<option value="${e(v)}">${v==='sf'?'Sin fecha':e(v)}</option>`).join('')
 const filters=`<form class="filters" hidden><label>Buscar actividad<input type="search" id="filter" placeholder="Nombre, lugar o tema"></label>

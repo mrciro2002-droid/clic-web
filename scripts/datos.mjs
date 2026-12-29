@@ -34,7 +34,7 @@ const actividades=collection('actividades'),noticias=collection('actualidad'),no
 fields(contacto,['correo','telefono','whatsapp','linkedin','instagram','ubicacion'])
 requireValue(/^[^@?\s]+@[^@?\s]+\.[^@?\s]+$/.test(contacto.correo)&&/^\d{8,15}$/.test(contacto.whatsapp)&&/^[+\d ()-]+$/.test(contacto.telefono),'Datos de contacto inválidos')
 link(contacto.instagram);link(contacto.linkedin)
-fields(portada,['titulo','enfasis','bajada','presentacion','historia'])
+fields(portada,['titulo','enfasis','bajada','comunidad','presentacion','historia','mirada'])
 requireValue(equipo.miembros.length>0,'Equipo vacío')
 for(const m of equipo.miembros){
   fields(m,['nombre','cargo','iniciales']); link(m.linkedin);media(m.foto)

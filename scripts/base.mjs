@@ -26,7 +26,7 @@ function page(file,title,desc,main,current='',preview='assets/img/og-image.png')
   const entry=(n,rename)=>{let [id,name]=menu[n];return `<a href="${to(id)}" ${current===id?'aria-current="page"':''}>${rename||name}</a>`}
   const search=`<a href="buscar.html" class="square search" data-search aria-label="Buscar en CLiC" title="Buscar en CLiC (/)">${icon('search')}</a>`
   const brand=`<a class="logo" href="${isHome?'#inicio':'index.html'}" aria-label="CLiC, inicio"><img src="assets/img/logo-oscuro.png" alt="CLiC" width="408" height="234"></a>`
-  const directory=menu.map((x,i)=>entry(i)).join('\n')
+  const directory=[0,1,2,3,4,8,5,6,7,9,10].map(i=>entry(i)).join('\n')
   const html=`<!DOCTYPE html>
 <html lang="es-CL">
 <head>
@@ -45,8 +45,8 @@ function page(file,title,desc,main,current='',preview='assets/img/og-image.png')
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Fraunces-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-latin.woff" as="font" type="font/woff" crossorigin>
 ${styles}
 ${isHome?`<script type="application/ld+json">${json(org)}</script>`:''}
 ${scripts()}
@@ -57,15 +57,15 @@ ${scripts()}
  <div class="wrap mast-row">
  ${brand}
  <nav aria-label="Navegación principal" class="top">
-  <details class="subnav"><summary>La Cámara ${icon('down')}</summary><div>${entry(0)}${entry(1)}${entry(2)}${entry(10)}</div></details>
-  ${entry(4)}${entry(5)}${entry(6,'Archivo')}${entry(7)}${entry(3)}
+  <a href="${to('#inicio')}"${isHome?' aria-current="location"':''}>Inicio</a>
+  ${[0,1,2,3,4,8,5,6,7].map(i=>entry(i)).join('')}
  </nav>
- <div class="actions">${search}<a href="${to('#unete')}" class="btn join">Participa ${icon('up')}</a>
+ <div class="actions">${search}<a href="${to('#unete')}" class="btn join"${current==='#unete'?' aria-current="page"':''}>Participa</a>
  <details id="mobile"><summary class="square" aria-label="Índice de secciones">${icon('menu')}${icon('close')}</summary>
  <nav aria-label="Índice de secciones"><a href="${to('#inicio')}">Inicio</a>${directory}</nav></details></div>
  </div><div class="line"></div>
 </header>
-<main id="main" tabindex="-1">${main}</main>
+<main id="main" tabindex="-1" data-page="${file.split('.')[0]}">${main}</main>
 <footer><div class="wrap footer">
  <div><a href="index.html" aria-label="Volver al inicio"><img src="assets/img/logo-blanco.png" alt="CLiC" width="90" height="52"></a><p>${nombre}</p></div>
  <nav aria-label="Índice del sitio">${directory}<a href="buscar.html">Buscador</a></nav>

@@ -14,6 +14,17 @@
     collapse(e.target.closest('a')?null:current)
   })
   document.addEventListener('focusin',e=>collapse(e.target.closest('header details')))
+  // Un solo desplegable abierto por grupo. Admite navegadores sin details[name].
+  for(const fold of all('details.fold')){
+    fold.addEventListener('toggle',()=>{
+      if(fold.open)for(const other of all('.fold',fold.parentElement))if(other!==fold)other.open=false
+    })
+    fold.addEventListener('click',ev=>{
+      if(ev.defaultPrevented||ev.target.closest('a,summary,button')||!window.getSelection()?.isCollapsed)return
+      fold.open=false
+      $('summary',fold).focus({preventScroll:true})
+    })
+  }
   function visitHash(){
     const target=document.getElementById(location.hash.slice(1))
     if(!target){
@@ -109,7 +120,7 @@
   }
   const print=$('.print')
   if(print){print.hidden=false;print.addEventListener('click',()=>window.print())}
-  const mast=$('.mast'),progress=$('.line'),nav=all('.mast a[href^="#"]').filter(a=>a.hash!=='#inicio')
+  const mast=$('.mast'),progress=$('.line'),nav=all('.mast a[href^="#"]:not(.logo)')
   const sections=Array.from(new Set(nav.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean)))
   let pending=false
   function scroll(){
@@ -117,14 +128,10 @@
     const full=document.documentElement.scrollHeight-innerHeight
     progress.style.transform=`scaleX(${full>0?Math.min(1,Math.max(0,scrollY/full)):0})`
     const focus=Math.max(mast.offsetHeight+30,innerHeight*.32)
-    let active=null
-    for(const s of sections){
-      const b=s.getBoundingClientRect()
-      if(b.top<=focus&&b.bottom>focus)active=s
-    }
-    if(scrollY>=full-2)active=document.getElementById('contacto')||active
+    const active=sections.filter(s=>s.getBoundingClientRect().top<=focus)
+      .sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0]
     for(const link of nav){
-      const on=active&&(link.hash==='#'+active.id||(active.id==='actualidad'&&link.hash==='#novedades')||(active.id==='contacto'&&link.hash==='#unete'))
+      const on=active&&(link.hash==='#'+active.id||(active.id==='contacto'&&link.hash==='#unete'))
       if(on)link.setAttribute('aria-current','location')
       else link.removeAttribute('aria-current')
     }
@@ -138,7 +145,7 @@
     const motion=new IntersectionObserver(items=>items.forEach(i=>{
       if(i.isIntersecting){i.target.classList.add('appear');motion.unobserve(i.target)}
     }),{rootMargin:'0px 0px 25px 0px'})
-    all('.section-title,.members article,.tile,.story,.fold,.report,.participate-grid article').forEach(el=>{
+    all('.section-title,#clic-about-title,.about-lead,.about-text p,#hacemos-title,.calendar,.andes,.members article,.tile,.story,.fold,.report,.participate-grid article').forEach(el=>{
       if(el.getBoundingClientRect().top>innerHeight)motion.observe(el)
     })
   }

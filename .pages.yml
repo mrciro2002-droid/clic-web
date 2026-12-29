@@ -21,12 +21,16 @@ content:
     type: string
     required: true
   - name: enfasis
-    label: Título en cursiva
+    label: Parte del título en azul
     type: string
     required: true
   - name: bajada
     label: Descripción breve
     type: text
+    required: true
+  - name: comunidad
+    label: Título de Quiénes somos
+    type: string
     required: true
   - name: presentacion
     label: Quiénes somos
@@ -34,6 +38,10 @@ content:
     required: true
   - name: historia
     label: Cómo trabajamos
+    type: text
+    required: true
+  - name: mirada
+    label: Mirada interdisciplinaria
     type: text
     required: true
 - name: actividades

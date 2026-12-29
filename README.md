@@ -21,8 +21,8 @@ Abre http://localhost:8000/ en el navegador. También puedes abrir index.html di
 - scripts/base.mjs contiene la estructura compartida, la navegación, la búsqueda y el pie. scripts/secciones.mjs define los bloques reutilizables.
 - scripts/construir.mjs genera todas las páginas HTML y assets/js/indice.js. Regenera después de cambiar datos, estilos o scripts. Los cambios manuales en las salidas se sobrescriben.
 - assets/js/main.js implementa búsqueda local, navegación, filtros y animaciones. assets/js/clic-polish.js gestiona el calendario y los plazos.
-- assets/css/styles.css define la identidad visual. assets/css/clic-polish.css incluye vistas interiores, movimiento reducido, impresión y ajustes móviles. Inter y Fraunces se sirven localmente con sus licencias OFL.
-- La ilustración de Santiago es una pieza gráfica generada para la portada. Las fotografías del archivo provienen del repositorio de CLiC. Los PDF de actividades son reseñas editoriales independientes de la biblioteca de estudios.
+- assets/css/styles.css define la identidad visual. assets/css/clic-polish.css incluye vistas interiores, movimiento reducido, impresión y ajustes móviles. Inter y Fraunces se sirven localmente con sus licencias OFL. Los archivos variables conservan los pesos de la web original, incluidos 500 y 600 para Inter y 600 para Fraunces con tamaño óptico automático.
+- La ilustración de Santiago es una pieza gráfica generada para la sección de actualidad. Las fotografías del archivo provienen del repositorio de CLiC. Los PDF de actividades son reseñas editoriales independientes de la biblioteca de estudios.
 
 ## Verificación y publicación
 
