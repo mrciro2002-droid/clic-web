@@ -1,0 +1,33 @@
+{
+  "visible": true,
+  "slug": "market-stress-test-ii",
+  "titulo": "Market Stress Test II",
+  "tipo": "Simulación",
+  "fecha": "2026-10-16",
+  "hora": "",
+  "lugar": "Campus San Joaquín UC",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "Una crisis de ciberseguridad puso a prueba a equipos de distintas carreras en el Campus San Joaquín de la UC.",
+  "apartados": [
+    {
+      "subtitulo": "Una decisión con información incompleta",
+      "texto": "En esta simulación, los equipos debían responder a una filtración de datos en una empresa ficticia. La urgencia obligaba a distinguir los hechos que se podían comunicar de las hipótesis que aún requerían verificación."
+    },
+    {
+      "subtitulo": "Distintas disciplinas, una misma crisis",
+      "texto": "Las decisiones comerciales afectaban a clientes y competidores. Cada equipo tuvo que considerar la protección de datos y las reglas del mercado al justificar su respuesta. La actividad contó con el apoyo de Luis Alejandro Bravo, el Centro de Alumnos de College UC y la Vicerrectoría de Inteligencia Digital UC."
+    }
+  ],
+  "pregunta": "¿Qué medidas tomarías en la primera hora y qué información verificarías antes de comunicar una decisión?",
+  "fotos": [
+    {
+      "archivo": "assets/img/market-stress-test-ii.webp",
+      "descripcion": "Participantes de la segunda edición del Market Stress Test en San Joaquín"
+    }
+  ],
+  "publicacion": "https://es.linkedin.com/posts/estudiantesclic_el-pasado-16-de-octubre-en-el-campus-san-activity-7518429285255294976-BVnx",
+  "informe": "assets/img/subidas/resena-market-stress-test-ii.pdf",
+  "claves": "MST MST2 ciberseguridad"
+}

@@ -1,0 +1,24 @@
+{
+  "visible": true,
+  "slug": "women-in-business-i",
+  "titulo": "Women in Business I",
+  "tipo": "Conversatorio",
+  "fecha": "",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "Francisca Ossa participó en el primer encuentro del ciclo de conversaciones sobre liderazgo femenino.",
+  "apartados": [],
+  "pregunta": "",
+  "fotos": [
+    {
+      "archivo": "assets/img/women-in-business-fca-ossa.webp",
+      "descripcion": "Primera edición de Women in Business con Francisca Ossa"
+    }
+  ],
+  "publicacion": "",
+  "informe": "",
+  "claves": "WIB"
+}

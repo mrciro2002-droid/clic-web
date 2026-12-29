@@ -1,0 +1,28 @@
+{
+  "visible": true,
+  "slug": "mercado-libre",
+  "titulo": "Taller en Mercado Libre",
+  "tipo": "Taller",
+  "fecha": "",
+  "hora": "",
+  "lugar": "",
+  "estado": "Realizada",
+  "cierre": "",
+  "enlace": "",
+  "resumen": "Visitamos Mercado Libre para trabajar en grupo sobre inteligencia artificial, libre competencia y decisiones empresariales.",
+  "apartados": [],
+  "pregunta": "",
+  "fotos": [
+    {
+      "archivo": "assets/img/meli-visita-grupo.webp",
+      "descripcion": "Visita de CLiC a las oficinas de Mercado Libre"
+    },
+    {
+      "archivo": "assets/img/meli-workshop.webp",
+      "descripcion": "Mesa de trabajo durante el taller en Mercado Libre"
+    }
+  ],
+  "publicacion": "",
+  "informe": "",
+  "claves": "MELI IA workshop"
+}
