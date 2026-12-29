@@ -5,7 +5,7 @@
       "cargo": "Director General",
       "iniciales": "PM",
       "linkedin": "https://www.linkedin.com/in/pedro-pablo-morales-acosta-aab63a1a9",
-      "foto": "",
+      "foto": "assets/img/pedro-pablo-morales.webp",
       "funcion": "Define las prioridades de la Cámara y coordina el trabajo de las direcciones."
     },
     {
@@ -13,7 +13,7 @@
       "cargo": "Director de Relaciones Institucionales",
       "iniciales": "GU",
       "linkedin": "https://www.linkedin.com/in/guillermo-ulloa-zavalla-pucuns2020",
-      "foto": "",
+      "foto": "assets/img/guillermo-ulloa.webp",
       "funcion": "Conecta a CLiC con universidades, empresas e instituciones para desarrollar actividades conjuntas."
     },
     {
@@ -21,7 +21,7 @@
       "cargo": "Directora de Operaciones",
       "iniciales": "RT",
       "linkedin": "https://www.linkedin.com/in/ruth-torres-sep%C3%BAlveda-8b863a360",
-      "foto": "",
+      "foto": "assets/img/ruth-torres.webp",
       "funcion": "Organiza las actividades y coordina al equipo que las lleva a cabo."
     },
     {
@@ -29,7 +29,7 @@
       "cargo": "Director de Finanzas",
       "iniciales": "DC",
       "linkedin": "https://www.linkedin.com/in/diegocameratti/",
-      "foto": "",
+      "foto": "assets/img/diego-cameratti.webp",
       "funcion": "Planifica el presupuesto y lleva el seguimiento de los recursos de la Cámara."
     },
     {
@@ -37,7 +37,7 @@
       "cargo": "Head de Comunicaciones",
       "iniciales": "AL",
       "linkedin": "https://www.linkedin.com/in/amaro-letelier-suazo-2b4490326/",
-      "foto": "",
+      "foto": "assets/img/amaro-letelier.webp",
       "funcion": "Coordina la difusión de las actividades y las publicaciones de CLiC."
     }
   ],
