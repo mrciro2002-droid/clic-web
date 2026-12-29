@@ -57,3 +57,10 @@ body:has(dialog[open]){overflow:hidden}dialog::backdrop{background:rgb(12 50 65 
 @media(min-width:1181px) and (max-width:1270px){.top a{padding-inline:.36rem;font-size:.77rem}.join{padding-inline:1rem}}
 @media(min-width:801px) and (max-width:860px){.hero h1{font-size:clamp(2.6rem,9vw,4.5rem)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Logotipo institucional junto al titular de inicio */
+.hero-heading{display:flex;align-items:center;gap:clamp(20px,3vw,54px)}
+.hero-heading h1{flex:1;min-width:0}
+.hero-heading__logo{display:block;flex:0 0 auto;width:clamp(110px,15vw,210px);height:auto;object-fit:contain}
+@media(max-width:700px){.hero-heading{gap:14px;align-items:center}.hero-heading__logo{width:clamp(65px,18vw,110px)}}
+@media(max-width:420px){.hero-heading{align-items:flex-start}.hero-heading__logo{width:65px;margin-top:12px}}
