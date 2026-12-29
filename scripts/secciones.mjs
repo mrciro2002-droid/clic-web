@@ -4,7 +4,7 @@ const title=(s,target='',text='')=>`<div class="section-title"><h2>${s}</h2>${ta
 const picture=(f,cls='',priority=false)=>`<img class="${cls}" src="${e(f.archivo)}" alt="${e(f.descripcion)}" loading="${priority?'eager':'lazy'}" decoding="async">`
 const hero=`<section class="hero" id="inicio">
   <div class="wrap copy">
-    <h1>${e(p.titulo)} <em>${e(p.enfasis)}</em>.</h1>
+    <div class="hero-heading"><h1>${e(p.titulo)} <em>${e(p.enfasis)}</em>.</h1><img class="hero-heading__logo" src="assets/img/logo-oscuro.png" alt="Logotipo de CLiC" width="408" height="234" decoding="async"></div>
     <p class="lead">${e(p.bajada)}</p>
     <div class="row">${local('#novedades','Ver actividades','btn')}${local('#colabora','Quiero colaborar')}</div>
   </div>
