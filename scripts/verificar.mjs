@@ -6,6 +6,30 @@ import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const pages=new Map(readdirSync('.').filter(f=>f.endsWith('.html')).map(f=>[f,readFileSync(f,'utf8')]))
+// Comprobación sin red. Los enlaces temporales de importación pueden caducar.
+const resources=new Set()
+function asset(path){
+  if(resources.has(path))return
+  const data=readFileSync(path)
+  const ext=path.split('.').pop().toLowerCase()
+  const signature={png:'89504e470d0a1a0a',jpg:'ffd8ff',jpeg:'ffd8ff',webp:'52494646',pdf:'255044462d',woff:'774f4646'}[ext]
+  if(signature){
+    assert.equal(data.subarray(0,signature.length/2).toString('hex'),signature,'Contenido inválido en '+path)
+    if(ext==='webp'){
+      assert.equal(data.toString('ascii',8,12),'WEBP',path)
+      assert.equal(data.readUInt32LE(4)+8,data.length,'WebP incompleto en '+path)
+    }
+    if(ext==='pdf')assert(data.subarray(-80).includes('%%EOF'),'PDF incompleto en '+path)
+    if(ext==='woff')assert.equal(data.readUInt32BE(8),data.length,'Fuente incompleta en '+path)
+  }
+  resources.add(path)
+}
+for(const css of readdirSync('assets/css').filter(f=>f.endsWith('.css'))){
+  const content=readFileSync(join('assets/css',css),'utf8')
+  for(const [,file] of content.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
+    if(!file.startsWith('data:'))asset(join('assets/css',file))
+  }
+}
 let count=0
 for(const [name,html] of pages){
   const ids=Array.from(html.matchAll(/\sid="([^"]+)"/g),m=>m[1])
@@ -18,6 +42,7 @@ for(const [name,html] of pages){
     const [path,fragment]=url.split('#')
     const target=path.split('?')[0]||name
     assert(existsSync(target),`${name} → ${url}`)
+    if(target.startsWith('assets/'))asset(target)
     if(fragment)assert(pages.get(target)?.includes(`id="${fragment}"`),`${name} → ${url}`)
     count++
   }
@@ -43,5 +68,5 @@ try{
   assert.throws(build,/Fecha inválida/)
   a.visible=false;write();writeFileSync(join(dir,'data/contacto.json'),'{}')
   assert.throws(build,/Falta correo/)
-  console.log(`${pages.size} páginas · ${count} enlaces y recursos internos · prueba de altas, cierre, retirada y datos inválidos OK`)
+  console.log(`${pages.size} páginas · ${count} referencias internas · ${resources.size} archivos locales verificados · prueba de altas, cierre, retirada y datos inválidos OK`)
 }finally{rmSync(dir,{recursive:true,force:true})}
