@@ -25,7 +25,7 @@
     const weekly=mode==='week'
     const first=weekly?cursor:new Date(Date.UTC(cursor.getUTCFullYear(),cursor.getUTCMonth(),1,12))
     const start=monday(first),end=weekly?add(start,6):new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0,12))
-    heading.textContent=weekly?new Intl.DateTimeFormat('es-CL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).formatRange(start,end):label(first,{month:'long',year:'numeric'})
+    heading.textContent=weekly?`${label(start,{day:'numeric',month:'short'})} – ${label(end,{day:'numeric',month:'short',year:'numeric'})}`:label(first,{month:'long',year:'numeric'})
     days.replaceChildren()
     for(const name of ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom']){
       const el=document.createElement('span');el.textContent=name;days.append(el)
