@@ -44,7 +44,7 @@ const pilaresHTML=`<section class="tint" id="pilares"><div class="wrap band">${t
 const team=`<section class="band tone" id="equipo"><div class="wrap"><div id="directiva">${title('Nuestro equipo'+(equipo.periodo?' · '+e(equipo.periodo):''),'participa.html#postulaciones','Postulaciones')}</div>
 <p class="team-about">Un grupo multidisciplinario de jóvenes que impulsa la formación en libre competencia y buenas prácticas corporativas en Chile.</p>
 <div class="members">${equipo.miembros.map((m,i)=>`<article id="miembro-${i+1}">
-  <div class="initials">${m.foto?picture({archivo:m.foto,descripcion:m.nombre}):e(m.iniciales)}</div><div><h3>${e(m.nombre)}</h3><p class="role">${e(m.cargo)}</p></div>
+  <div class="initials">${m.linkedin?'<a class="member-photo-link" href="'+e(m.linkedin)+'" target="_blank" rel="noopener noreferrer" aria-label="Ver LinkedIn de '+e(m.nombre)+'">':''}${m.foto?picture({archivo:m.foto,descripcion:m.nombre}):e(m.iniciales)}${m.linkedin?'</a>':''}</div><div><h3>${e(m.nombre)}</h3><p class="role">${e(m.cargo)}</p></div>
   <p>${e(m.funcion||'')}</p>${m.linkedin?ext(m.linkedin,'LinkedIn','social').replace('<a ',`<a aria-label="LinkedIn de ${e(m.nombre)}" `):''}</article>`).join('')}</div></div></section>`
 const state=a=>a.pasada?'Realizada':a.estado==='Abierta'?'Inscripción abierta':a.estado==='Cerrada'?'Inscripción cerrada':a.estado==='Por confirmar'?'Inscripción por confirmar':a.estado
 function tile(a){
